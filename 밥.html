@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>너 내 밥 동료가 돼라! 🍖 | SSAFY 광주 1반 밥 친구</title>
+    
+    <!-- Google Fonts Preconnect to speed up web font delivery -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: 검은고딕(Heading), 주아(Sub heading/Buttons), 나눔고딕(Body) -->
@@ -13,6 +18,7 @@
     
     <script>
         tailwind.config = {
+            darkMode: 'class', // Enable class-based dark mode
             theme: {
                 extend: {
                     colors: {
@@ -21,31 +27,60 @@
                         brandDark: '#1A1A1A',
                     },
                     fontFamily: {
-                        heading: ['"Black Han Sans"', 'sans-serif'],
-                        sub: ['"Jua"', 'sans-serif'],
-                        body: ['"Noto Sans KR"', 'sans-serif'],
+                        heading: ['"Black Han Sans"', '"Apple SD Gothic Neo"', '"Malgun Gothic"', '"Nanum Gothic"', 'sans-serif', '"Segoe UI Emoji"', '"Apple Color Emoji"'],
+                        sub: ['"Jua"', '"Apple SD Gothic Neo"', '"Malgun Gothic"', '"Nanum Gothic"', 'sans-serif', '"Segoe UI Emoji"', '"Apple Color Emoji"'],
+                        body: ['"Noto Sans KR"', '"Apple SD Gothic Neo"', '"Malgun Gothic"', '"Nanum Gothic"', 'sans-serif', '"Segoe UI Emoji"', '"Apple Color Emoji"'],
                     }
                 }
             }
         }
     </script>
     <style>
+        /* Base transition for smooth theme switching */
+        body, header, section, div, p, h1, h2, h3, h4, input, textarea, select, button, a {
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Prevent Korean letters from being split awkwardly (e.g., 라\n멘) */
+        .break-keep {
+            word-break: keep-all;
+        }
+
         /* Neo-brutalist border and comic book shadow utilities */
         .comic-border {
             border: 4px solid #1A1A1A;
         }
+        .dark .comic-border {
+            border-color: #FFFDF6;
+        }
+
         .comic-shadow {
             box-shadow: 6px 6px 0px 0px #1A1A1A;
         }
+        .dark .comic-shadow {
+            box-shadow: 6px 6px 0px 0px #FFFDF6;
+        }
+
         .comic-shadow-sm {
             box-shadow: 4px 4px 0px 0px #1A1A1A;
         }
+        .dark .comic-shadow-sm {
+            box-shadow: 4px 4px 0px 0px #FFFDF6;
+        }
+
         .comic-shadow-lg {
             box-shadow: 10px 10px 0px 0px #1A1A1A;
         }
+        .dark .comic-shadow-lg {
+            box-shadow: 10px 10px 0px 0px #FFFDF6;
+        }
+
         .comic-btn-active:active {
             transform: translate(3px, 3px);
             box-shadow: 3px 3px 0px 0px #1A1A1A;
+        }
+        .dark .comic-btn-active:active {
+            box-shadow: 3px 3px 0px 0px #FFFDF6;
         }
         
         /* Custom scrollbar to match the orange comic vibe */
@@ -56,10 +91,18 @@
             background: #F3F4F6;
             border-left: 4px solid #1A1A1A;
         }
+        .dark ::-webkit-scrollbar-track {
+            background: #1A1A1A;
+            border-left: 4px solid #FFFDF6;
+        }
         ::-webkit-scrollbar-thumb {
             background-color: #FF5722;
             border: 3px solid #F3F4F6;
             border-radius: 10px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background-color: #FFC107;
+            border: 3px solid #1A1A1A;
         }
 
         /* Continuous bounce for decorative food icons */
@@ -69,6 +112,16 @@
         }
         .floating-icon {
             animation: float 3.5s ease-in-out infinite;
+        }
+
+        /* Super Slow Floating One Piece Watermark Animations */
+        @keyframes slowDrift {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(15px, -15px) rotate(8deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        .onepiece-bg {
+            animation: slowDrift 40s ease-in-out infinite;
         }
 
         /* Confetti piece styling */
@@ -88,26 +141,742 @@
                 opacity: 0;
             }
         }
+
+        /* Prevent alert container obstructing pointer clicks */
+        #custom-alert-container > div {
+            pointer-events: auto;
+        }
+
+        /* WANTED Poster retro paper texture details */
+        .wanted-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, transparent 50%, rgba(0,0,0,0.03) 100%);
+            pointer-events: none;
+            border-radius: 12px;
+        }
     </style>
 </head>
-<body class="bg-[#FFFDF6] text-brandDark font-body selection:bg-brandYellow selection:text-brandDark overflow-x-hidden">
+<body class="bg-[#FFFDF6] dark:bg-[#121212] text-brandDark dark:text-[#FFFDF6] font-body selection:bg-brandYellow selection:text-brandDark overflow-x-hidden relative">
 
+    <!-- Super Subtle One Piece drifting background decorations -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none">
+        <div class="absolute top-[15%] left-[5%] onepiece-bg text-6xl sm:text-8xl opacity-[0.04] dark:opacity-[0.02]">👒</div>
+        <div class="absolute top-[45%] right-[6%] onepiece-bg text-6xl sm:text-8xl opacity-[0.04] dark:opacity-[0.02]" style="animation-delay: -5s;">⚔️</div>
+        <div class="absolute bottom-[20%] left-[8%] onepiece-bg text-6xl sm:text-8xl opacity-[0.04] dark:opacity-[0.02]" style="animation-delay: -10s;">🧭</div>
+        <div class="absolute top-[75%] right-[20%] onepiece-bg text-6xl sm:text-8xl opacity-[0.04] dark:opacity-[0.02]" style="animation-delay: -15s;">⛵</div>
+        <div class="absolute top-[25%] right-[35%] onepiece-bg text-6xl sm:text-8xl opacity-[0.04] dark:opacity-[0.02]" style="animation-delay: -20s;">🍖</div>
+    </div>
+
+    <!-- Live Activity Ticker (Simulated Real-time Multiplayer Feed) -->
+    <div class="bg-brandDark text-[#FFFDF6] dark:bg-white dark:text-brandDark py-2 text-center text-xs font-bold border-b-4 border-brandDark dark:border-white z-50 relative overflow-hidden h-9">
+        <div id="activity-ticker" class="transition-transform duration-500 transform translate-y-0 break-keep">
+            📢 실시간 항해 일지: SSAFY 16기 광주 1반 밥 친구 탐색을 환영합니다!
+        </div>
+    </div>
+
+    <!-- Main Content wrapper containing z-10 index -->
+    <div class="relative z-10">
+
+    <!-- Floating Comic-style Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-[#FFFDF6] dark:bg-[#121212] border-b-4 border-brandDark dark:border-[#FFFDF6] px-2 sm:px-8 py-3">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" onclick="playSound('click')" class="flex items-center space-x-1 sm:space-x-2">
+                <span class="bg-brandOrange text-white text-base sm:text-2xl font-heading comic-border px-2 sm:px-3 py-1 comic-shadow-sm rotate-[-2deg] hover:rotate-0 transition-transform whitespace-nowrap">
+                    SSAFY 16기 🍖
+                </span>
+                <span class="font-sub text-base hidden md:inline-block text-brandDark dark:text-white whitespace-nowrap">광주 1반 밥 친구 모집</span>
+            </a>
+            
+            <nav class="flex items-center space-x-0.5 sm:space-x-3">
+                <!-- Theme Toggle Button -->
+                <button onclick="toggleDarkMode()" class="flex items-center space-x-1 px-1.5 py-1.5 rounded-lg border-2 border-brandDark dark:border-[#FFFDF6] bg-white dark:bg-[#222222] text-brandDark dark:text-[#FFFDF6] hover:bg-gray-100 dark:hover:bg-[#333333] transition-colors mr-1 sm:mr-2 text-[10px] sm:text-xs font-sub">
+                    <i id="theme-icon" class="fa-solid fa-moon text-brandOrange"></i>
+                    <span id="theme-label" class="hidden sm:inline">다크 모드</span>
+                </button>
+
+                <!-- Sound Toggle Controller -->
+                <button onclick="toggleSound()" class="flex items-center space-x-1 px-1.5 py-1.5 rounded-lg border-2 border-brandDark dark:border-[#FFFDF6] bg-white dark:bg-[#222222] text-brandDark dark:text-[#FFFDF6] hover:bg-gray-100 dark:hover:bg-[#333333] transition-colors mr-1 sm:mr-2 text-[10px] sm:text-xs font-sub">
+                    <i id="sound-icon" class="fa-solid fa-volume-high text-brandOrange dark:text-brandYellow"></i>
+                    <span id="sound-label" class="hidden sm:inline">소리 켬</span>
+                </button>
+
+                <a href="#quiz-section" onclick="playSound('click')" class="font-sub text-xs sm:text-base hover:text-brandOrange dark:hover:text-brandYellow transition-colors px-1 sm:px-1.5 py-1 whitespace-nowrap">성향테스트</a>
+                <a href="#board" onclick="playSound('click')" class="font-sub text-xs sm:text-base hover:text-brandOrange dark:hover:text-brandYellow transition-colors px-1 sm:px-1.5 py-1 whitespace-nowrap">대기판</a>
+                <a href="#roulette" onclick="playSound('click')" class="font-sub text-xs sm:text-base hover:text-brandOrange dark:hover:text-brandYellow transition-colors px-1.5 sm:px-2 py-1 bg-brandYellow text-brandDark comic-border comic-shadow-sm rounded-md whitespace-nowrap">
+                    <span class="inline sm:hidden">월드컵</span><span class="hidden sm:inline">장덕동 맛집</span>
+                </a>
+                <a href="#cta" onclick="playSound('click')" class="font-sub text-xs sm:text-base text-white bg-brandOrange hover:bg-orange-600 transition-all px-2 py-1 comic-border comic-shadow-sm rounded-md comic-btn-active whitespace-nowrap">
+                    <span class="inline sm:hidden">신청</span><span class="hidden sm:inline">동료 신청</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative overflow-hidden pt-10 pb-16 px-4 md:px-8 border-b-4 border-brandDark dark:border-[#FFFDF6] bg-gradient-to-br from-[#FFFDF6] dark:from-[#121212] to-amber-50 dark:to-[#1A1A1A]">
+        <div class="absolute top-10 left-[5%] floating-icon text-4xl select-none hidden md:block pointer-events-none">🍖</div>
+        <div class="absolute top-1/2 right-[8%] floating-icon text-5xl select-none hidden lg:block pointer-events-none" style="animation-delay: 1s;">🍲</div>
+        <div class="absolute bottom-12 left-[12%] floating-icon text-4xl select-none hidden lg:block pointer-events-none" style="animation-delay: 1.5s;">🍺</div>
+        <div class="absolute top-20 right-[25%] floating-icon text-4xl select-none hidden md:block pointer-events-none" style="animation-delay: 2s;">🍙</div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <!-- Hero Banner Illustration (밥.jpg) inside an Orange Neo-Brutalist Frame Box -->
+            <div class="mb-8 rotate-[-1.5deg] hover:rotate-0 transition-transform duration-300 max-w-3xl mx-auto bg-brandOrange p-3 sm:p-4 comic-border comic-shadow-lg rounded-2xl">
+                <img src="밥.jpg" alt="너 내 밥 동료가 돼라!" class="w-full h-auto rounded-xl border-4 border-brandDark dark:border-white object-cover" onerror="this.src='https://placehold.co/1000x500/FF5722/white?text=너+내+밥+동료가+돼라!'">
+            </div>
+
+            <!-- Comic Book Accent Badge -->
+            <div class="inline-block bg-brandYellow text-brandDark font-sub text-sm sm:text-2xl comic-border px-4 sm:px-6 py-2 comic-shadow-sm rotate-[-1.5deg] mb-6 sm:mb-8">
+                🏴‍☠️ 전설의 동료 모집: 오늘 밥 먹을 진짜 친구를 찾아라!
+            </div>
+
+            <!-- Main Catchphrase Header (Perfect break-keep formatting) -->
+            <h1 class="font-heading text-xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-brandDark dark:text-white leading-none mb-6 whitespace-nowrap break-keep">
+                오늘 메뉴는 <span class="text-white bg-brandOrange px-2 sm:px-4 py-0.5 sm:py-1 inline-block rotate-[1deg] comic-border comic-shadow">그대가</span> 고르세요.
+            </h1>
+            
+            <p class="font-sub text-lg sm:text-4xl text-brandOrange dark:text-brandYellow mb-6 sm:mb-8 leading-relaxed">
+                "난 매운 것만 아니면 다 좋으니까! 😉🌶️❌"
+            </p>
+
+            <p class="max-w-2xl mx-auto text-gray-700 dark:text-gray-300 text-xs sm:text-lg md:text-xl font-medium leading-relaxed mb-8 sm:mb-10 px-2 break-keep">
+                파이썬 프로젝트 디버깅, 고단한 알고리즘 실습으로 뇌 용량이 꽉 차셨나요?<br class="hidden sm:block">
+                점심시간에 수줍어서 혼자 밥을 먹거나, 같이 갈 파티원을 구하느라 눈치 보지 마세요.<br class="hidden sm:block">
+                <span class="bg-brandYellow/40 font-bold px-1 dark:text-brandDark">SSAFY 16기 광주 1반 동료들</span>과 편안하게 수다 떨며 식사할 준비가 완료되었습니다!
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6 max-w-sm sm:max-w-none mx-auto">
+                <a href="#roulette" onclick="playSound('click')" class="w-full sm:w-auto font-sub text-base sm:text-xl text-brandDark bg-brandYellow hover:bg-amber-400 transition-colors px-6 py-3.5 sm:px-8 sm:py-4 comic-border comic-shadow rounded-xl comic-btn-active text-center whitespace-nowrap">
+                    🎯 뭐 먹을지 모를땐? 돌림판
+                </a>
+                <a href="#quiz-section" onclick="playSound('click')" class="w-full sm:w-auto font-sub text-base sm:text-xl text-white bg-brandOrange hover:bg-orange-600 transition-colors px-6 py-3.5 sm:px-8 sm:py-4 comic-border comic-shadow rounded-xl comic-btn-active text-center whitespace-nowrap">
+                    🏴‍☠️ 밥 해적 성향 테스트 (BAB-TI)
+                </a>
+            </div>
+
+            <!-- Dynamic Statistics Badge -->
+            <div id="stats-counter" class="mt-10 sm:mt-12 inline-flex items-center gap-3 bg-red-100 dark:bg-red-950/45 text-red-800 dark:text-red-200 text-xs sm:text-base font-bold comic-border px-4 py-2.5 sm:px-5 sm:py-3 rounded-full comic-shadow-sm max-w-md mx-auto">
+                <i class="fa-solid fa-fire-flame-curved text-brandOrange dark:text-brandYellow animate-bounce text-base sm:text-xl"></i>
+                <span>오늘 매칭 대기 중인 동료: <span id="buddy-count-badge" class="text-brandOrange dark:text-brandYellow underline text-base sm:text-lg font-sub">0</span>명!</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: BAB-TI Eating Personality Test -->
+    <section id="quiz-section" class="py-12 sm:py-16 px-4 md:px-8 border-b-4 border-brandDark dark:border-[#FFFDF6] bg-amber-50/20 dark:bg-[#151515]">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-8">
+                <span class="bg-brandOrange text-white font-heading text-xs sm:text-sm px-4 py-1.5 rounded-full comic-border shadow-sm whitespace-nowrap">EATING PIRATE TEST</span>
+                <h2 class="font-heading text-2xl sm:text-5xl text-brandDark dark:text-white mt-4">
+                    나의 밥 동료 성향 테스트: BAB-TI 🧭
+                </h2>
+                <p class="font-sub text-base sm:text-xl text-gray-600 dark:text-gray-400 mt-2">
+                    나는 어떤 스타일의 동료일까? 4문항 테스트 후 폼 자동 완성을 경험하세요!
+                </p>
+            </div>
+
+            <!-- Quiz Container Box -->
+            <div id="quiz-container" class="bg-white dark:bg-[#222222] p-6 sm:p-10 comic-border comic-shadow rounded-2xl relative overflow-hidden">
+                <!-- Welcome/Start Screen -->
+                <div id="quiz-intro-screen" class="text-center py-6">
+                    <span class="text-6xl sm:text-7xl block mb-6 animate-bounce">🍗🏴‍☠️</span>
+                    <h3 class="font-heading text-xl sm:text-3xl text-brandOrange dark:text-brandYellow mb-4">
+                        나만의 밥 해적단 프로필 찾기
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300 font-medium text-xs sm:text-base mb-8 max-w-xl mx-auto break-keep">
+                        SSAFY 광주 1반의 미식 항해를 떠나기 전, 어떤 해적 동료 성격인지 식습관 MBTI인 "BAB-TI"를 알아보고, 현상수배 포스터 등재에 사용할 맞춤 정보를 획득하세요!
+                    </p>
+                    <button onclick="startQuiz()" class="px-8 py-4 font-heading text-lg sm:text-xl text-brandDark bg-brandYellow hover:bg-amber-400 border-4 border-brandDark comic-shadow rounded-xl comic-btn-active">
+                        🧭 성향 분석 항해 시작!
+                    </button>
+                </div>
+
+                <!-- Questions Screens (Dynamic JS) -->
+                <div id="quiz-play-screen" class="hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <span id="quiz-progress-text" class="text-xs sm:text-sm font-sub text-brandOrange">질문 1 / 4</span>
+                        <div class="w-32 bg-gray-200 h-3 rounded-full overflow-hidden comic-border">
+                            <div id="quiz-progress-bar" class="bg-brandOrange h-full" style="width: 25%"></div>
+                        </div>
+                    </div>
+                    <h3 id="quiz-question-text" class="font-heading text-lg sm:text-2.5xl text-brandDark dark:text-white mb-8 break-keep leading-tight">
+                        질문 내용이 여기에 들어옵니다.
+                    </h3>
+                    <div class="space-y-4">
+                        <button onclick="answerQuestion(0)" id="quiz-opt-0" class="w-full p-4 sm:p-5 text-left font-bold text-sm sm:text-lg bg-gray-50 dark:bg-[#2a2a2a] hover:bg-orange-50 dark:hover:bg-orange-950/20 border-2 border-brandDark dark:border-white rounded-xl transition-all break-keep">
+                            옵션 A
+                        </button>
+                        <button onclick="answerQuestion(1)" id="quiz-opt-1" class="w-full p-4 sm:p-5 text-left font-bold text-sm sm:text-lg bg-gray-50 dark:bg-[#2a2a2a] hover:bg-orange-50 dark:hover:bg-orange-950/20 border-2 border-brandDark dark:border-white rounded-xl transition-all break-keep">
+                            옵션 B
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Result Screen -->
+                <div id="quiz-result-screen" class="hidden text-center py-4">
+                    <span class="text-xs font-heading tracking-widest text-red-600 block mb-2">MY EATING PIRATE LOG</span>
+                    <h3 id="quiz-result-title" class="font-heading text-2.5xl sm:text-5xl text-brandOrange dark:text-brandYellow mb-4">
+                        밀짚모자 루피형 👒
+                    </h3>
+                    <p id="quiz-result-desc" class="text-gray-700 dark:text-gray-300 font-medium text-xs sm:text-base mb-6 max-w-2xl mx-auto break-keep leading-relaxed">
+                        성향 설명 내용이 들어오는 자리...
+                    </p>
+                    
+                    <div class="bg-orange-50 dark:bg-orange-950/30 p-4 rounded-xl comic-border border-dashed border-brandOrange max-w-md mx-auto mb-6">
+                        <p class="text-xs font-sub text-brandOrange font-bold mb-1">🎁 획득한 자동완성 프로필 템플릿</p>
+                        <p id="quiz-result-helper" class="text-xs text-gray-500 dark:text-gray-300 font-bold italic">"고기만 있으면 어디든 항해한다! 오늘 든든한 고기 한끼 함께하실 동료 구함!"</p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row justify-center gap-3">
+                        <button onclick="applyQuizToForm()" class="px-6 py-3.5 font-heading text-sm sm:text-lg text-brandDark bg-brandYellow hover:bg-amber-400 border-2 border-brandDark comic-shadow-sm rounded-xl comic-btn-active">
+                            📝 이 성향으로 신청서 자동 채우기
+                        </button>
+                        <button onclick="resetQuiz()" class="px-6 py-3.5 font-sub text-sm sm:text-lg text-gray-500 bg-gray-100 hover:bg-gray-200 border-2 border-brandDark rounded-xl comic-shadow-sm comic-btn-active">
+                            🔄 다시 테스트하기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro Section: SSAFY Target customized -->
+    <section id="intro" class="py-12 sm:py-16 px-4 md:px-8 border-b-4 border-brandDark dark:border-[#FFFDF6] bg-white dark:bg-[#181818]">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                
+                <!-- Left side: SVG Illustration instead of fragile remote images -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-64 sm:w-72 h-72 sm:h-80 bg-brandYellow comic-border comic-shadow-lg rounded-2xl flex flex-col items-center justify-between p-5 sm:p-6 rotate-[-2deg] hover:rotate-0 transition-transform">
+                        <div class="absolute -top-6 -right-6 w-20 h-20 rotate-12 select-none pointer-events-none">
+                            <!-- Beautiful pure SVG Chef's Hat & Meat icon -->
+                            <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+                                <path d="M20 70 Q10 40 30 30 Q50 10 70 30 Q90 40 80 70 Z" fill="#FFFDF6" stroke="#1A1A1A" stroke-width="5" />
+                                <rect x="30" y="65" width="40" height="15" rx="5" fill="#FF5722" stroke="#1A1A1A" stroke-width="4" />
+                                <circle cx="35" cy="45" r="8" fill="#FFC107" />
+                                <circle cx="65" cy="45" r="8" fill="#FFC107" />
+                            </svg>
+                        </div>
+                        
+                        <!-- Premium Pure SVG One Piece Jolly Roger Artwork -->
+                        <div class="w-32 h-32 flex items-center justify-center">
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <!-- Crossed bones -->
+                                <path d="M15 15 L85 85 M85 15 L15 85" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round" />
+                                <path d="M15 15 L85 85 M85 15 L15 85" stroke="#FFFDF6" stroke-width="5" stroke-linecap="round" />
+                                <!-- Bone knobs -->
+                                <circle cx="15" cy="15" r="8" fill="#FFFDF6" stroke="#1A1A1A" stroke-width="4"/>
+                                <circle cx="85" cy="15" r="8" fill="#FFFDF6" stroke="#1A1A1A" stroke-width="4"/>
+                                <circle cx="15" cy="85" r="8" fill="#FFFDF6" stroke="#1A1A1A" stroke-width="4"/>
+                                <circle cx="85" cy="85" r="8" fill="#FFFDF6" stroke="#1A1A1A" stroke-width="4"/>
+                                <!-- Skull -->
+                                <rect x="35" y="45" width="30" height="25" rx="10" fill="#FFFDF6" stroke="#1A1A1A" stroke-width="4" />
+                                <circle cx="50" cy="42" r="22" fill="#FFFDF6" stroke="#1A1A1A" stroke-width="4" />
+                                <!-- Eye sockets -->
+                                <circle cx="42" cy="42" r="6" fill="#1A1A1A" />
+                                <circle cx="58" cy="42" r="6" fill="#1A1A1A" />
+                                <!-- Nose -->
+                                <polygon points="50,49 47,56 53,56" fill="#1A1A1A" />
+                                <!-- Teeth -->
+                                <line x1="45" y1="62" x2="45" y2="67" stroke="#1A1A1A" stroke-width="3" />
+                                <line x1="50" y1="62" x2="50" y2="67" stroke="#1A1A1A" stroke-width="3" />
+                                <line x1="55" y1="62" x2="55" y2="67" stroke="#1A1A1A" stroke-width="3" />
+                                <!-- Straw Hat -->
+                                <path d="M22 35 Q50 15 78 35" stroke="#1A1A1A" stroke-width="12" stroke-linecap="round" fill="none" />
+                                <path d="M22 35 Q50 15 78 35" stroke="#FFC107" stroke-width="8" stroke-linecap="round" fill="none" />
+                                <!-- Red Ribbon -->
+                                <path d="M27 31 Q50 21 73 31" stroke="#FF5722" stroke-width="4" fill="none" />
+                            </svg>
+                        </div>
+
+                        <div class="bg-brandDark text-[#FFFDF6] dark:bg-white dark:text-brandDark dark:border-white px-3 py-1 sm:px-4 sm:py-1.5 font-sub text-sm sm:text-lg comic-border rounded-lg shadow-md -mt-4 whitespace-nowrap">
+                            대표 밥친구 이진수 (편안함 Lv. 99)
+                        </div>
+                        <p class="font-sub text-center text-brandDark text-xs sm:text-sm leading-snug mt-2">
+                            "알고리즘 푸느라 타들어간 위장, 맛있는 밥으로 같이 달래봅시다!"
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right side: Storytelling text focusing on seeking eating buddies -->
+                <div class="lg:col-span-7">
+                    <div class="bg-[#FFFCEB] dark:bg-[#222222] p-5 sm:p-8 comic-border comic-shadow rounded-2xl">
+                        <h2 class="font-heading text-2xl sm:text-4xl text-brandDark dark:text-white mb-3 leading-tight">
+                            "너 내 밥 동료가 돼라! 🏴‍☠️🍖"
+                        </h2>
+                        <h3 class="font-sub text-lg sm:text-xl text-brandOrange dark:text-brandYellow mb-4 sm:mb-6">
+                            SSAFY 광주 1반 전용 혼밥 탈출 가이드
+                        </h3>
+                        
+                        <div class="space-y-4 text-gray-700 dark:text-gray-300 font-medium leading-relaxed text-xs sm:text-base break-keep">
+                            <p>
+                                쉼 없이 몰아치는 파이썬 프로젝트 코딩 실습과 까다로운 알고리즘... 드디어 점심시간이 왔는데 누구랑 밥을 먹어야 할지 매번 눈치 보이고 쓸쓸하셨나요?
+                            </p>
+                            <p class="border-l-4 border-brandOrange pl-3 sm:pl-4 py-1 italic bg-orange-50 dark:bg-orange-950/25 text-brandDark dark:text-orange-200">
+                                "같이 먹을 동료가 없다면 망설임 없이 저를 부르세요! 매운 것만 아니면 어떤 자리든 참여합니다."
+                            </p>
+                            <p>
+                                낯가림이 심해 먼저 "오늘 점심 같이 갈래?"라고 말을 걸지 못하는 광주 1반의 숨은 인재 여러분 모두 환영합니다! 아래 현황판에서 원하는 메이트를 바로 골라 Mattermost DM을 보내보세요!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Buddy Board Section (Real-time Storage Board) -->
+    <section id="board" class="py-12 sm:py-16 px-4 md:px-8 border-b-4 border-brandDark dark:border-[#FFFDF6] bg-orange-50/30 dark:bg-[#121212]">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-10 sm:mb-12">
+                <span class="bg-brandDark text-brandYellow dark:bg-white dark:text-brandDark font-heading text-xs sm:text-sm px-4 py-1.5 rounded-full comic-border shadow-sm whitespace-nowrap">LIVE STATUS BOARD</span>
+                <h2 class="font-heading text-2xl sm:text-5xl text-brandDark dark:text-white mt-4">
+                    실시간 밥 친구 대기 현황판 📋
+                </h2>
+                <p class="font-sub text-base sm:text-xl text-gray-600 dark:text-gray-400 mt-2">
+                    현재 한 끼 식사를 기다리고 있는 광주 1반 전사들입니다. 이름을 클릭해 MM ID를 복사해보세요!
+                </p>
+            </div>
+
+            <!-- Changed layout from lg:grid-cols-3 to lg:grid-cols-2 to widen cards significantly -->
+            <div id="buddy-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                <!-- Javascript will load dynamic items here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Strengths Section -->
+    <section id="strengths" class="py-16 sm:py-20 px-4 md:px-8 border-b-4 border-brandDark dark:border-[#FFFDF6] bg-amber-50/50 dark:bg-[#181818]">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12 sm:mb-16">
+                <span class="text-brandOrange dark:text-brandYellow font-heading text-base sm:text-lg tracking-wider bg-white dark:bg-[#222222] px-4 py-1.5 comic-border comic-shadow-sm rounded-full whitespace-nowrap">BEST BUDDY IN SSAFY</span>
+                <h2 class="font-heading text-3xl sm:text-5xl text-brandDark dark:text-white mt-4">
+                    동료 매력 분석표 📊
+                </h2>
+                <p class="font-sub text-base sm:text-xl text-gray-600 dark:text-gray-400 mt-2">
+                    함께 식사하며 파이썬 코드 토크부터 가벼운 힐링까지 나눌 동료의 매력!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white dark:bg-[#222222] text-brandDark dark:text-[#FFFDF6] p-6 sm:p-8 comic-border comic-shadow rounded-2xl hover:-translate-y-1 transition-transform">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-orange-100 dark:bg-orange-950/40 rounded-2xl comic-border flex items-center justify-center mb-5 sm:mb-6">
+                        <i class="fa-solid fa-bowl-food text-brandOrange dark:text-brandYellow text-2.5xl sm:text-3xl"></i>
+                    </div>
+                    <h3 class="font-sub text-xl sm:text-2xl text-brandDark dark:text-white mb-3 sm:mb-4 whitespace-nowrap">
+                        🍲 당신의 입맛 맞춤 배려
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300 font-medium leading-relaxed text-xs sm:text-base break-keep">
+                        한식, 양식, 일식, 중식, 분식까지 가리는 것 없이 무엇이든 당신의 입맛에 기분 좋게 맞춰줄 수 있습니다. 원하는 메뉴만 말해주세요!
+                    </p>
+                    <div class="mt-5 sm:mt-6 pt-4 border-t-2 border-dashed border-gray-200 dark:border-gray-700">
+                        <span class="text-[10px] sm:text-xs font-bold text-brandOrange dark:text-brandYellow bg-orange-50 dark:bg-orange-950/40 px-2.5 py-1.5 rounded-full whitespace-nowrap">
+                            #어디든_오케이 #메뉴양보_왕
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white dark:bg-[#222222] text-brandDark dark:text-[#FFFDF6] p-6 sm:p-8 comic-border comic-shadow rounded-2xl hover:-translate-y-1 transition-transform">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-yellow-100 dark:bg-amber-950/40 rounded-2xl comic-border flex items-center justify-center mb-5 sm:mb-6">
+                        <i class="fa-solid fa-beer-mug-empty text-brandYellow text-2.5xl sm:text-3xl"></i>
+                    </div>
+                    <h3 class="font-sub text-xl sm:text-2xl text-brandDark dark:text-white mb-3 sm:mb-4 whitespace-nowrap">
+                        🍻 밥, 반주 모두 환영!
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300 font-medium leading-relaxed text-xs sm:text-base break-keep">
+                        든든하게 한 끼 채우는 점심 식사는 물론, 지친 실습 끝난 저녁에 시원하게 맥주나 소주 한잔 기울이는 힐링 반주 타임도 언제나 함께 달릴 수 있습니다.
+                    </p>
+                    <div class="mt-5 sm:mt-6 pt-4 border-t-2 border-dashed border-gray-200 dark:border-gray-700">
+                        <span class="text-[10px] sm:text-xs font-bold text-brandYellow bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 px-2.5 py-1.5 rounded-full whitespace-nowrap">
+                            #맥주한잔_오케이 #하루끝_스트레스_타파
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white dark:bg-[#222222] text-brandDark dark:text-[#FFFDF6] p-6 sm:p-8 comic-border comic-shadow rounded-2xl hover:-translate-y-1 transition-transform">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-green-100 dark:bg-emerald-950/40 rounded-2xl comic-border flex items-center justify-center mb-5 sm:mb-6">
+                        <i class="fa-solid fa-handshake-simple text-emerald-600 dark:text-emerald-400 text-2.5xl sm:text-3xl"></i>
+                    </div>
+                    <h3 class="font-sub text-xl sm:text-2xl text-brandDark dark:text-white mb-3 sm:mb-4 whitespace-nowrap">
+                        🤝 첫 만남의 어색함 제로
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300 font-medium leading-relaxed text-xs sm:text-base break-keep">
+                        처음 만난 동료라고 뚝딱거릴까 걱정하지 마세요. 어색함 없이 바로 편하게 어울릴 수 있는 자연스러운 식사 분위기를 주도해 드립니다.
+                    </p>
+                    <div class="mt-5 sm:mt-6 pt-4 border-t-2 border-dashed border-gray-200 dark:border-gray-700">
+                        <span class="text-[10px] sm:text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1.5 rounded-full whitespace-nowrap">
+                            #아싸인싸_모두대환영 #친근한_말동무
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Menu Selector Section (Roulette & World Cup Game!) -->
+    <section id="roulette" class="py-12 sm:py-16 px-4 md:px-8 border-b-4 border-brandDark dark:border-[#FFFDF6] bg-[#FF5722] dark:bg-[#1A1A1A]">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-8 sm:mb-10">
+                <span class="bg-brandDark text-brandYellow dark:bg-white dark:text-brandDark font-heading text-xs sm:text-sm px-4 py-1.5 rounded-full comic-border shadow-sm whitespace-nowrap">의사결정 긴급 처방전</span>
+                <h2 class="font-heading text-3xl sm:text-5xl text-white mt-4">
+                    광주 장덕동 맛집 돌림판 & 월드컵 🏆🎡
+                </h2>
+                <p class="font-sub text-sm sm:text-lg text-yellow-100 mt-2 break-keep">
+                    빠르고 우연한 선택이 필요할 땐 <b>스피드 룰렛</b>을, 진지한 토너먼트를 원하면 <b>8강 맛집 월드컵</b>을 골라보세요!
+                </p>
+            </div>
+
+            <!-- Selector Mode Buttons -->
+            <div class="flex justify-center gap-4 mb-8">
+                <button onclick="toggleSelectMode('roulette')" id="btn-mode-roulette" class="px-6 py-3 bg-brandYellow text-brandDark font-heading text-sm sm:text-lg rounded-xl comic-border comic-shadow-sm transition-all">
+                    🎯 스피드 룰렛
+                </button>
+                <button onclick="toggleSelectMode('worldcup')" id="btn-mode-worldcup" class="px-6 py-3 bg-white text-brandDark font-heading text-sm sm:text-lg rounded-xl comic-border comic-shadow-sm transition-all hover:bg-gray-100">
+                    ⚔️ 8강 맛집 월드컵
+                </button>
+            </div>
+
+            <!-- Mode A: Roulette Panel -->
+            <div id="mode-roulette-panel" class="bg-white dark:bg-[#222222] text-brandDark dark:text-[#FFFDF6] p-6 sm:p-10 comic-border comic-shadow rounded-2xl text-center relative overflow-hidden">
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap justify-center gap-2 mb-6">
+                    <button onclick="filterRoulette('전체')" id="btn-filter-전체" class="px-4 py-2 bg-brandYellow text-brandDark font-sub text-sm sm:text-base rounded-full comic-border comic-shadow-sm hover:bg-amber-300 transition-all font-bold">전체</button>
+                    <button onclick="filterRoulette('한식')" id="btn-filter-한식" class="px-4 py-2 bg-white dark:bg-[#222222] text-brandDark dark:text-[#FFFDF6] font-sub text-sm sm:text-base rounded-full comic-border comic-shadow-sm hover:bg-gray-100 dark:hover:bg-[#262626] transition-all font-bold">🍚 한식</button>
+                    <button onclick="filterRoulette('양식/일식')" id="btn-filter-양식/일식" class="px-4 py-2 bg-white dark:bg-[#222222] text-brandDark dark:text-[#FFFDF6] font-sub text-sm sm:text-base rounded-full comic-border comic-shadow-sm hover:bg-gray-100 dark:hover:bg-[#262626] transition-all font-bold">🍝 일식/양식</button>
+                    <button onclick="filterRoulette('분식/기타')" id="btn-filter-분식/기타" class="px-4 py-2 bg-white dark:bg-[#222222] text-brandDark dark:text-[#FFFDF6] font-sub text-sm sm:text-base rounded-full comic-border comic-shadow-sm hover:bg-gray-100 dark:hover:bg-[#262626] transition-all font-bold">🍢 분식/기타</button>
+                </div>
+
+                <div class="max-w-md mx-auto bg-gray-100 dark:bg-[#1A1A1A] rounded-2xl comic-border p-6 sm:p-10 mb-6 relative">
+                    <div id="roulette-badge" class="absolute top-2.5 left-1/2 -translate-x-1/2 text-[10px] sm:text-xs font-heading tracking-widest text-brandOrange dark:text-brandYellow font-extrabold bg-[#FFFDF6] dark:bg-brandDark px-2 py-0.5 rounded-md border border-brandDark dark:border-[#FFFDF6]">RECOMMENDED DINING COURSE</div>
+                    <div id="roulette-display" class="font-heading text-2xl sm:text-4xl text-brandOrange dark:text-brandYellow tracking-tight py-4 leading-tight break-keep">
+                        눌러서 동료랑 갈 식당 뽑기! 👇
+                    </div>
+                    <div id="roulette-location" class="font-sub text-gray-700 dark:text-gray-300 text-sm sm:text-lg mt-2 min-h-[30px] leading-snug break-keep">
+                        -
+                    </div>
+                </div>
+
+                <!-- Action Button for Spinner & Naver Map Trigger -->
+                <div class="flex flex-col gap-3 justify-center items-center max-w-md mx-auto">
+                    <button id="spin-btn" onclick="spinRoulette()" class="w-full px-6 py-4 font-heading text-xl sm:text-2xl text-brandDark bg-brandYellow hover:bg-amber-400 border-4 border-brandDark comic-shadow rounded-xl comic-btn-active inline-flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        오늘의 코스 뽑기!
+                    </button>
+                    <a id="map-link-btn" href="#" target="_blank" class="w-full px-6 py-3.5 font-sub text-sm sm:text-base text-white bg-emerald-600 hover:bg-emerald-700 border-4 border-brandDark comic-shadow rounded-xl comic-btn-active inline-flex items-center justify-center gap-2 hidden break-keep">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        🗺️ 네이버 지도로 위치 확인
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mode B: World Cup Panel -->
+            <div id="mode-worldcup-panel" class="bg-white dark:bg-[#222222] text-brandDark dark:text-[#FFFDF6] p-6 sm:p-10 comic-border comic-shadow rounded-2xl relative overflow-hidden hidden text-center">
+                <!-- Intro / Start Screen -->
+                <div id="worldcup-intro">
+                    <span class="text-6xl block mb-4">⚔️🏆</span>
+                    <h3 class="font-heading text-xl sm:text-2.5xl text-brandOrange dark:text-brandYellow mb-2">장덕동 맛집 토너먼트</h3>
+                    <p class="text-xs sm:text-base text-gray-600 dark:text-gray-300 mb-6 font-medium break-keep">
+                        8개의 무작위 맛집들 중 내 마음속 대망의 1위 메뉴를 가려내는 최강 토너먼트!
+                    </p>
+                    <button onclick="startWorldCup()" class="px-6 py-3 bg-brandYellow border-2 border-brandDark rounded-xl comic-shadow-sm font-heading hover:bg-amber-400 comic-btn-active">
+                        모험의 전장으로 입장!
+                    </button>
+                </div>
+
+                <!-- Play Match Screen -->
+                <div id="worldcup-play" class="hidden">
+                    <h4 id="worldcup-match-title" class="font-heading text-lg sm:text-2xl text-brandOrange mb-6">8강 제 1경기</h4>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-11 items-center gap-4 max-w-3xl mx-auto">
+                        <!-- Option A Card -->
+                        <div onclick="selectWorldCupOption(0)" class="md:col-span-5 bg-orange-50 dark:bg-orange-950/20 hover:bg-orange-100 p-6 comic-border comic-shadow-sm rounded-2xl cursor-pointer transform hover:scale-[1.03] transition-all">
+                            <span class="text-4xl block mb-2">🍛</span>
+                            <h5 id="wc-opt-name-0" class="font-heading text-base sm:text-xl text-brandDark dark:text-white break-keep">-</h5>
+                            <p id="wc-opt-loc-0" class="text-xs text-gray-500 dark:text-gray-400 mt-2 font-medium break-keep">-</p>
+                        </div>
+                        
+                        <!-- VS Badge -->
+                        <div class="md:col-span-1 text-center font-heading text-2xl text-red-600 select-none py-2">
+                            VS
+                        </div>
+                        
+                        <!-- Option B Card -->
+                        <div onclick="selectWorldCupOption(1)" class="md:col-span-5 bg-amber-50 dark:bg-amber-950/20 hover:bg-amber-100 p-6 comic-border comic-shadow-sm rounded-2xl cursor-pointer transform hover:scale-[1.03] transition-all">
+                            <span class="text-4xl block mb-2">🍜</span>
+                            <h5 id="wc-opt-name-1" class="font-heading text-base sm:text-xl text-brandDark dark:text-white break-keep">-</h5>
+                            <p id="wc-opt-loc-1" class="text-xs text-gray-500 dark:text-gray-400 mt-2 font-medium break-keep">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final Winner Screen -->
+                <div id="worldcup-result" class="hidden text-center py-6">
+                    <span class="text-5xl block mb-2 animate-bounce">👑🏆</span>
+                    <span class="text-xs font-heading text-red-600 block mb-1">CHAMPION CORONATION</span>
+                    <h3 id="worldcup-winner-name" class="font-heading text-2xl sm:text-4xl text-brandOrange dark:text-brandYellow mb-2 break-keep">식당 이름</h3>
+                    <p id="worldcup-winner-loc" class="text-xs sm:text-lg text-gray-600 dark:text-gray-300 font-bold mb-6 break-keep">식당 위치</p>
+                    
+                    <div class="flex flex-col sm:flex-row justify-center gap-3 max-w-sm mx-auto">
+                        <a id="wc-map-btn" href="#" target="_blank" class="w-full px-6 py-3.5 font-sub text-sm sm:text-base text-white bg-emerald-600 hover:bg-emerald-700 border-2 border-brandDark comic-shadow-sm rounded-xl comic-btn-active inline-flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-map-location-dot"></i> 네이버 지도로 보기
+                        </a>
+                        <button onclick="startWorldCup()" class="w-full px-6 py-3.5 font-heading text-sm sm:text-base text-brandDark bg-brandYellow hover:bg-amber-400 border-2 border-brandDark comic-shadow-sm rounded-xl comic-btn-active">
+                            🔄 새 월드컵 시작!
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mini Form to Add Custom Restaurant -->
+            <div class="bg-white dark:bg-[#222222] p-6 sm:p-10 comic-border comic-shadow rounded-2xl text-center mt-6">
+                <h3 class="font-sub text-base sm:text-lg text-brandOrange dark:text-brandYellow mb-4 text-left font-bold break-keep">💡 장덕동 아는 맛집이 있다면 목록에 추가해보세요!</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input type="text" id="custom-name" placeholder="식당 및 대표메뉴명 (예: 🍣 정성초밥)" class="p-3.5 border-2 border-brandDark dark:border-white rounded-xl text-sm font-bold w-full bg-white dark:bg-[#121212] text-brandDark dark:text-[#FFFDF6]">
+                    <input type="text" id="custom-loc" placeholder="위치 정보 (예: 장덕도서관 인근)" class="p-3.5 border-2 border-brandDark dark:border-white rounded-xl text-sm font-bold w-full bg-white dark:bg-[#121212] text-brandDark dark:text-[#FFFDF6]">
+                    <select id="custom-category" class="p-3.5 border-2 border-brandDark dark:border-white rounded-xl font-sub text-sm w-full bg-white dark:bg-[#121212] text-brandDark dark:text-[#FFFDF6]">
+                        <option value="한식">🍚 한식</option>
+                        <option value="양식/일식">🍝 양식/일식</option>
+                        <option value="분식/기타">🍢 분식/기타</option>
+                    </select>
+                </div>
+                <button onclick="addCustomRestaurant()" class="mt-4 px-6 py-3.5 font-sub text-sm bg-brandDark dark:bg-[#FFFDF6] text-white dark:text-brandDark rounded-xl hover:bg-gray-800 dark:hover:bg-gray-100 comic-shadow-sm border-2 border-brandDark dark:border-[#FFFDF6] comic-btn-active w-full sm:w-auto font-bold">
+                    ⚡ 맛집 리스트에 추가
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Action / Request Form -->
+    <section id="cta" class="py-12 sm:py-20 px-4 md:px-8 border-b-4 border-brandDark dark:border-[#FFFDF6] bg-[#FFFDF6] dark:bg-[#121212]">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10 sm:mb-12">
+                <span class="text-brandDark font-heading text-base sm:text-lg tracking-wider bg-brandYellow px-4 py-1.5 comic-border comic-shadow-sm rounded-full whitespace-nowrap">JOIN THE CREW</span>
+                <h2 class="font-heading text-3xl sm:text-5xl text-brandDark dark:text-white mt-4">
+                    밥 동료 지원하기 🍖
+                </h2>
+                <p class="font-sub text-lg sm:text-xl text-brandOrange dark:text-brandYellow mt-2">
+                    "오늘 한 끼, 혹은 시원하게 저녁 반주 하실래요? 가볍게 메시지를 보내보세요!"
+                </p>
+            </div>
+
+            <!-- Form Wrapper with Neo-brutalist border -->
+            <form id="buddy-form" onsubmit="submitBuddyForm(event)" class="bg-white dark:bg-[#222222] text-brandDark dark:text-[#FFFDF6] p-5 sm:p-10 comic-border comic-shadow rounded-2xl space-y-6 font-bold">
+                <div>
+                    <label class="block font-sub text-lg sm:text-xl text-brandDark dark:text-[#FFFDF6] mb-2 font-bold" for="slack-id">
+                        1. 당신의 이름 또는 Mattermost (MM) ID <span class="text-brandOrange">*</span>
+                    </label>
+                    <input type="text" id="slack-id" required placeholder="예: 홍길동 (광주 1반) 또는 gildong.hong" 
+                           class="w-full p-4 comic-border rounded-xl text-base sm:text-lg font-medium bg-white dark:bg-[#121212] text-brandDark dark:text-[#FFFDF6] focus:outline-none focus:ring-4 focus:ring-brandOrange focus:border-brandDark font-bold">
+                </div>
+
+                <div>
+                    <label class="block font-sub text-lg sm:text-xl text-brandDark dark:text-[#FFFDF6] mb-2 font-bold">
+                        2. 언제 함께 드실 건가요? <span class="text-brandOrange">*</span>
+                    </label>
+                    <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                        <label class="comic-border p-3.5 sm:p-4 rounded-xl flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer bg-orange-50/50 dark:bg-orange-950/20 dark:text-orange-200 hover:bg-orange-100 dark:hover:bg-orange-900/40 transition-colors">
+                            <input type="radio" name="meal-time" value="점심식사" checked class="accent-brandOrange h-4 w-4 sm:h-5 sm:w-5">
+                            <span class="font-sub text-sm sm:text-lg whitespace-nowrap font-bold">점심식사 🍲</span>
+                        </label>
+                        <label class="comic-border p-3.5 sm:p-4 rounded-xl flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer bg-yellow-50/50 dark:bg-amber-950/20 dark:text-amber-200 hover:bg-yellow-100 dark:hover:bg-amber-900/40 transition-colors">
+                            <input type="radio" name="meal-time" value="저녁 & 반주" class="accent-brandOrange h-4 w-4 sm:h-5 sm:w-5">
+                            <span class="font-sub text-sm sm:text-lg whitespace-nowrap font-bold">저녁 & 반주 🍻</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-sub text-lg sm:text-xl text-brandDark dark:text-[#FFFDF6] mb-2 font-bold">
+                        3. 오늘 끌리는 음식 스타일은? (복수 선택 가능)
+                    </label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <label class="comic-border p-3 rounded-lg flex items-center gap-2 cursor-pointer bg-white dark:bg-[#121212] hover:bg-gray-50 dark:hover:bg-[#1E1E1E]">
+                            <input type="checkbox" name="food-cat" value="든든한 한식" class="accent-brandOrange rounded h-4 w-4">
+                            <span class="font-bold text-brandDark dark:text-[#FFFDF6] text-sm sm:text-base whitespace-nowrap">한식 🍚</span>
+                        </label>
+                        <label class="comic-border p-3 rounded-lg flex items-center gap-2 cursor-pointer bg-white dark:bg-[#121212] hover:bg-gray-50 dark:hover:bg-[#1E1E1E]">
+                            <input type="checkbox" name="food-cat" value="깔끔한 양식/일식" class="accent-brandOrange rounded h-4 w-4">
+                            <span class="font-bold text-brandDark dark:text-[#FFFDF6] text-sm sm:text-base whitespace-nowrap">양식/일식 🍝</span>
+                        </label>
+                        <label class="comic-border p-3 rounded-lg flex items-center gap-2 cursor-pointer bg-white dark:bg-[#121212] hover:bg-gray-50 dark:hover:bg-[#1E1E1E]">
+                            <input type="checkbox" name="food-cat" value="부드러운 중식" class="accent-brandOrange rounded h-4 w-4">
+                            <span class="font-bold text-brandDark dark:text-[#FFFDF6] text-sm sm:text-base whitespace-nowrap">중식 🥟</span>
+                        </label>
+                        <label class="comic-border p-3 rounded-lg flex items-center gap-2 cursor-pointer bg-white dark:bg-[#121212] hover:bg-gray-50 dark:hover:bg-[#1E1E1E]">
+                            <input type="checkbox" name="food-cat" value="간편한 분식/브런치" class="accent-brandOrange rounded h-4 w-4">
+                            <span class="font-bold text-brandDark dark:text-[#FFFDF6] text-sm sm:text-base whitespace-nowrap">분식 🍢</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-sub text-lg sm:text-xl text-brandDark dark:text-[#FFFDF6] mb-2 font-bold" for="message">
+                        4. 함께 식사할 밥 친구(나)에게 남기고 싶은 한 마디
+                    </label>
+                    <textarea id="message" rows="3" placeholder="오늘 파이썬 실습 마무리하고 시원하게 밥 한 끼 같이 먹어요!" 
+                              class="w-full p-4 comic-border rounded-xl text-base sm:text-lg font-bold bg-white dark:bg-[#121212] text-brandDark dark:text-[#FFFDF6] focus:outline-none focus:ring-4 focus:ring-brandOrange focus:border-brandDark"></textarea>
+                </div>
+
+                <div class="bg-amber-50 dark:bg-amber-950/20 dark:text-amber-200 dark:border-amber-500 p-4 rounded-xl comic-border text-xs sm:text-sm text-amber-900 flex gap-2 items-start font-medium">
+                    <i class="fa-solid fa-circle-info text-brandYellow text-base sm:text-lg mt-0.5 shrink-0"></i>
+                    <div>
+                        <span class="font-bold">안심 메시지 시스템:</span> 신청이 제출되면 현황판에 실시간 등록됨과 동시에, 밥 친구 동료에게 보낼 수 있는 예쁘게 정리된 마터모스트(MM) 전송 전용 메시지가 자동 생성됩니다!
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-4 text-center font-heading text-lg sm:text-2xl text-white bg-brandOrange hover:bg-orange-600 transition-colors comic-border comic-shadow rounded-xl comic-btn-active">
+                    🚀 밥 메이트 모험 신청하기
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Custom Comic Modal Box -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-brandDark/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-[#222222] dark:text-white w-full max-w-lg comic-border comic-shadow-lg rounded-2xl p-5 sm:p-6 relative max-h-[95vh] overflow-y-auto">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-500 hover:text-brandDark dark:hover:text-white text-2xl" aria-label="모달 닫기">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="text-center mb-5 sm:mb-6">
+                <span class="text-4xl sm:text-5xl">🍖🔥</span>
+                <h3 class="font-heading text-xl sm:text-3xl text-brandOrange dark:text-brandYellow mt-3">신청 메시지 자동 완성!</h3>
+                <p class="font-sub text-sm sm:text-lg text-brandDark dark:text-gray-300 mt-1 font-bold">우리 이제 정식 밥 동료가 될 수 있습니다!</p>
+            </div>
+
+            <div class="bg-gray-100 dark:bg-[#1A1A1A] p-4 rounded-xl comic-border mb-5 sm:mb-6 font-bold">
+                <p class="text-[10px] sm:text-xs font-bold text-gray-400 mb-2 uppercase tracking-wide">📬 Mattermost(MM) 발송용 메시지 (복사 가능)</p>
+                <textarea id="copy-text-box" readonly class="w-full h-32 sm:h-36 bg-transparent border-0 outline-none text-brandDark dark:text-[#FFFDF6] font-mono text-xs sm:text-sm leading-relaxed resize-none font-bold"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button onclick="copyToClipboard()" class="flex-1 py-3 font-sub text-base sm:text-lg bg-brandYellow text-brandDark hover:bg-amber-400 border-2 border-brandDark rounded-xl comic-shadow-sm comic-btn-active flex items-center justify-center gap-2 font-bold">
+                    <i class="fa-solid fa-copy"></i> 메시지 복사하기
+                </button>
+                <button onclick="closeModal()" class="flex-1 py-3 font-sub text-base sm:text-lg bg-brandDark text-[#FFFDF6] dark:bg-[#FFFDF6] dark:text-brandDark hover:bg-gray-800 dark:hover:bg-gray-100 border-2 border-brandDark dark:border-[#FFFDF6] rounded-xl comic-shadow-sm comic-btn-active font-bold">
+                    완료! 창 닫기
+                </button>
+            </div>
+            
+            <div id="toast-message" class="text-center text-xs font-bold text-emerald-600 mt-4 h-4 opacity-0 transition-opacity">
+                클립보드에 복사 완료! 이제 마터모스트(MM) 대화방에 붙여넣어 보세요!
+            </div>
+        </div>
+    </div>
+
+    <!-- Comic Footer -->
+    <footer class="bg-brandDark text-[#FFFDF6] border-t-4 border-brandDark dark:border-[#FFFDF6] pt-12 pb-8 px-4 sm:px-8">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 font-medium">
+            <div class="text-center md:text-left">
+                <span class="inline-block bg-brandOrange text-white text-lg sm:text-xl font-heading comic-border px-3 py-1 comic-shadow-sm rotate-[-1deg] mb-3 whitespace-nowrap">
+                    오늘 한 끼도 성공적 🍖
+                </span>
+                <p class="text-gray-400 font-medium text-xs sm:text-sm mt-2 max-w-sm leading-relaxed">
+                    SSAFY 16기 광주 1반의 배려 넘치고 활기찬 식사 문화 발전을 위해 디자인 및 배포된 유쾌한 메이트 전용 포트폴리오 사이트입니다.
+                </p>
+            </div>
+
+            <div class="bg-gray-800 p-4 rounded-xl comic-border max-w-sm">
+                <p class="text-xs font-bold text-brandYellow flex items-center gap-2 mb-1.5 whitespace-nowrap font-bold">
+                    <i class="fa-solid fa-hand-holding-heart"></i> 맵찔이 동료 긴급 대피 수칙
+                </p>
+                <p class="text-gray-300 text-xs leading-relaxed">
+                    본 동료는 매운 엽기떡볶이나 불닭볶음면 등의 지옥 불맛 음식을 같이 먹어줄 수 없는 치명적인 보호 유전자를 지니고 있습니다. 만약 매운 메뉴 제안 시 즉시 눈물 콧물이 소환되오니 양해 바랍니다!
+                </p>
+            </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto border-t border-gray-800 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center text-[10px] sm:text-xs text-gray-500 gap-4">
+            <p class="text-center sm:text-left">© 2026 SSAFY Gwangju Class 1. All Rights Reserved. 너 내 밥 동료가 돼라!</p>
+            <div class="flex space-x-4 font-bold">
+                <span class="hover:text-brandYellow transition-colors whitespace-nowrap font-bold">🍖 SSAFY 16기 파이팅</span>
+                <span class="hover:text-brandYellow transition-colors whitespace-nowrap font-bold">💡 파이썬 관통 기원</span>
+            </div>
+        </div>
+    </footer>
+
+    </div> <!-- End of z-10 content wrapper -->
+
+    <!-- Unified Script with Easing Wheel, WANTED Bounties, Naver Maps, and Mini-Games -->
     <script>
-        // Sound and Effect Controllers
         let soundEnabled = true;
         let audioCtx;
+        const mockBuddies = []; // Start completely empty as requested
+
+        // Storage migration tool to completely avoid version conflicts and ensure clean state on startup
+        const STORAGE_VERSION = "v5_grand_upgrade";
+        if (localStorage.getItem('ssafy_buddies_version') !== STORAGE_VERSION) {
+            localStorage.setItem('ssafy_buddies', JSON.stringify([]));
+            localStorage.setItem('ssafy_buddies_version', STORAGE_VERSION);
+        }
+
+        // WANTED Bounty Trackers stored in local storage
+        function getBountyDB() {
+            const saved = localStorage.getItem('ssafy_bounties');
+            return saved ? JSON.parse(saved) : {};
+        }
+
+        function incrementBounty(slackId) {
+            const bounties = getBountyDB();
+            if (!bounties[slackId]) {
+                bounties[slackId] = 30000000; // Start with 30,000,000 Berries!
+            } else {
+                bounties[slackId] += 15000000; // Increment 15,000,000 for each invite
+            }
+            localStorage.setItem('ssafy_bounties', JSON.stringify(bounties));
+            return bounties[slackId];
+        }
 
         function toggleSound() {
             soundEnabled = !soundEnabled;
             const icon = document.getElementById('sound-icon');
             const label = document.getElementById('sound-label');
             if (soundEnabled) {
-                icon.className = 'fa-solid fa-volume-high text-brandOrange';
+                icon.className = 'fa-solid fa-volume-high text-brandOrange dark:text-brandYellow';
                 label.innerText = '소리 켬';
                 playSound('success');
             } else {
                 icon.className = 'fa-solid fa-volume-xmark text-gray-400';
                 label.innerText = '소리 끔';
+            }
+        }
+
+        // Dark/Light Theme Controller
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+                document.documentElement.classList.add('dark');
+                updateThemeUI(true);
+            } else {
+                document.documentElement.classList.remove('dark');
+                updateThemeUI(false);
+            }
+        }
+
+        function toggleDarkMode() {
+            playSound('click');
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            updateThemeUI(isDark);
+            showAlert(isDark ? "🌙 다크 모드가 켜졌습니다!" : "☀️ 라이트 모드가 켜졌습니다!", "success");
+        }
+
+        function updateThemeUI(isDark) {
+            const icon = document.getElementById('theme-icon');
+            const label = document.getElementById('theme-label');
+            if (isDark) {
+                icon.className = 'fa-solid fa-sun text-brandYellow';
+                label.innerText = '라이트 모드';
+            } else {
+                icon.className = 'fa-solid fa-moon text-brandOrange';
+                label.innerText = '다크 모드';
             }
         }
 
@@ -118,7 +887,8 @@
             return audioCtx;
         }
 
-        function playSound(type) {
+        // Play sound controller
+        function playSound(type, pitchMultiplier = 1) {
             if (!soundEnabled) return;
             try {
                 const ctx = getAudioContext();
@@ -134,8 +904,8 @@
 
                 if (type === 'click') {
                     osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(150, now);
-                    osc.frequency.exponentialRampToValueAtTime(600, now + 0.1);
+                    osc.frequency.setValueAtTime(150 * pitchMultiplier, now);
+                    osc.frequency.exponentialRampToValueAtTime(600 * pitchMultiplier, now + 0.1);
                     gain.gain.setValueAtTime(0.15, now);
                     gain.gain.linearRampToValueAtTime(0.01, now + 0.1);
                     osc.start(now);
@@ -151,21 +921,69 @@
                     osc.stop(now + 0.3);
                 } else if (type === 'spin') {
                     osc.type = 'sawtooth';
-                    osc.frequency.setValueAtTime(100, now);
-                    osc.frequency.exponentialRampToValueAtTime(300, now + 0.15);
-                    gain.gain.setValueAtTime(0.05, now);
-                    gain.gain.linearRampToValueAtTime(0.01, now + 0.15);
+                    osc.frequency.setValueAtTime(90 * pitchMultiplier, now);
+                    osc.frequency.exponentialRampToValueAtTime(250 * pitchMultiplier, now + 0.12);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.12);
                     osc.start(now);
-                    osc.stop(now + 0.15);
+                    osc.stop(now + 0.12);
+                } else if (type === 'clash') {
+                    // Custom heavy sword clashing sound for world cup decisions
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, now);
+                    osc.frequency.exponentialRampToValueAtTime(60, now + 0.2);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.2);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
                 }
             } catch (e) {
-                console.warn("Audio Context blocked or not supported on this browser.");
+                console.warn("Audio Context blocked.");
             }
         }
 
-        // Confetti explosion using visual emojis
+        function showAlert(message, type = 'info') {
+            const container = document.getElementById('custom-alert-container') || createAlertContainer();
+            
+            const alertBox = document.createElement('div');
+            alertBox.className = `comic-border comic-shadow-sm bg-white dark:bg-[#222222] text-brandDark dark:text-white p-4 rounded-xl flex items-center gap-3 max-w-sm w-full transition-all duration-300 transform translate-y-4 opacity-0 z-50 break-keep`;
+            
+            let icon = 'fa-circle-info text-brandYellow';
+            if (type === 'success') icon = 'fa-circle-check text-emerald-500';
+            if (type === 'error') icon = 'fa-triangle-exclamation text-brandOrange';
+            
+            alertBox.innerHTML = `
+                <i class="fa-solid ${icon} text-2xl shrink-0"></i>
+                <div class="flex-1 font-bold text-sm text-brandDark dark:text-white leading-snug">${message}</div>
+                <button class="text-gray-400 hover:text-brandDark dark:hover:text-white" onclick="this.parentElement.remove()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            `;
+            
+            container.appendChild(alertBox);
+            
+            setTimeout(() => {
+                alertBox.classList.remove('translate-y-4', 'opacity-0');
+            }, 10);
+            
+            setTimeout(() => {
+                alertBox.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => alertBox.remove(), 300);
+            }, 4500);
+            
+            playSound(type === 'error' ? 'click' : 'success');
+        }
+
+        function createAlertContainer() {
+            const container = document.createElement('div');
+            container.id = 'custom-alert-container';
+            container.className = 'fixed bottom-4 right-4 z-50 flex flex-col gap-3 px-4 w-full sm:w-auto items-end pointer-events-none';
+            document.body.appendChild(container);
+            return container;
+        }
+
         function triggerConfetti() {
-            const emojis = ['🍖', '🍲', '🍺', '🍙', '🍗', '🍜', '🍤', '🍕', '🎉', '💥'];
+            const emojis = ['👒', '⚔️', '🧭', '🍖', '🍲', '🍺', '🍙', '🍗', '🎉', '💥'];
             const container = document.body;
             for (let i = 0; i < 35; i++) {
                 const confetti = document.createElement('div');
@@ -181,315 +999,233 @@
                 }, 3000);
             }
         }
-    </script>
 
-    <!-- Floating Comic-style Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-[#FFFDF6] border-b-4 border-brandDark px-4 py-3 sm:px-8">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <a href="#" onclick="playSound('click')" class="flex items-center space-x-2">
-                <span class="bg-brandOrange text-white text-xl sm:text-2xl font-heading comic-border px-3 py-1 comic-shadow-sm rotate-[-2deg] hover:rotate-0 transition-transform whitespace-nowrap">
-                    SSAFY 16기 🍖
-                </span>
-                <span class="font-sub text-lg sm:text-xl hidden md:inline-block text-brandDark whitespace-nowrap">광주 1반 밥 메이트 모집</span>
-            </a>
+        function getBuddies() {
+            const saved = localStorage.getItem('ssafy_buddies');
+            if (saved) {
+                try {
+                    return JSON.parse(saved);
+                } catch(e) {
+                    return mockBuddies;
+                }
+            }
+            localStorage.setItem('ssafy_buddies', JSON.stringify(mockBuddies));
+            return mockBuddies;
+        }
+
+        // Render Buddies using the One Piece WANTED Poster System
+        function renderBuddies() {
+            const list = getBuddies();
+            const container = document.getElementById('buddy-grid');
+            const badge = document.getElementById('buddy-count-badge');
+            const bounties = getBountyDB();
             
-            <nav class="flex items-center space-x-1 sm:space-x-3">
-                <!-- Sound Toggle Controller -->
-                <button onclick="toggleSound()" class="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg border-2 border-brandDark bg-white hover:bg-gray-100 transition-colors mr-2 text-xs sm:text-sm font-sub">
-                    <i id="sound-icon" class="fa-solid fa-volume-high text-brandOrange"></i>
-                    <span id="sound-label" class="hidden sm:inline">소리 켬</span>
-                </button>
-                <a href="#intro" onclick="playSound('click')" class="font-sub text-xs sm:text-base hover:text-brandOrange transition-colors px-1.5 py-1 whitespace-nowrap">소개</a>
-                <a href="#board" onclick="playSound('click')" class="font-sub text-xs sm:text-base hover:text-brandOrange transition-colors px-1.5 py-1 whitespace-nowrap">대기판</a>
-                <a href="#roulette" onclick="playSound('click')" class="font-sub text-xs sm:text-base hover:text-brandOrange transition-colors px-1.5 py-1 bg-brandYellow comic-border comic-shadow-sm rounded-md whitespace-nowrap">장덕동 맛집</a>
-                <a href="#cta" onclick="playSound('click')" class="font-sub text-xs sm:text-base text-white bg-brandOrange hover:bg-orange-600 transition-all px-2.5 py-1 comic-border comic-shadow-sm rounded-md comic-btn-active whitespace-nowrap">동료 신청</a>
-            </nav>
-        </div>
-    </header>
+            badge.innerText = list.length;
+            container.innerHTML = '';
 
-    <!-- Hero Section -->
-    <section id="hero" class="relative overflow-hidden pt-12 pb-20 px-4 md:px-8 border-b-4 border-brandDark bg-gradient-to-br from-[#FFFDF6] to-amber-50">
-        <!-- Floating cartoon food decorations (SVGs & Emojis) -->
-        <div class="absolute top-10 left-[5%] floating-icon text-4xl select-none hidden md:block">🍖</div>
-        <div class="absolute top-1/2 right-[8%] floating-icon text-5xl select-none hidden lg:block" style="animation-delay: 1s;">🍲</div>
-        <div class="absolute bottom-12 left-[12%] floating-icon text-4xl select-none hidden lg:block" style="animation-delay: 1.5s;">🍺</div>
-        <div class="absolute top-20 right-[25%] floating-icon text-4xl select-none hidden md:block" style="animation-delay: 2s;">🍙</div>
-
-        <div class="max-w-4xl mx-auto text-center relative z-10">
-            <!-- Comic Book Accent Badge -->
-            <div class="inline-block bg-brandYellow text-brandDark font-sub text-base sm:text-2xl comic-border px-6 py-2 comic-shadow-sm rotate-[-1.5deg] mb-8">
-                🏴‍☠️ 전설의 동료 모집: 오늘 밥 먹을 진짜 친구를 찾아라!
-            </div>
-
-            <!-- Main Catchphrase Header -->
-            <h1 class="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-brandDark leading-none mb-6">
-                오늘 메뉴는 <br class="sm:hidden">
-                <span class="text-white bg-brandOrange px-4 py-1 inline-block rotate-[1deg] comic-border comic-shadow">그대가</span> 고르세요.
-            </h1>
-            
-            <p class="font-sub text-xl sm:text-4xl text-brandOrange mb-8 leading-relaxed">
-                "난 매운 것만 아니면 다 좋으니까! 😉🌶️❌"
-            </p>
-
-            <p class="max-w-2xl mx-auto text-gray-700 text-sm sm:text-lg md:text-xl font-medium leading-relaxed mb-10">
-                파이썬 프로젝트 디버깅, 고단한 알고리즘 실습으로 뇌 용량이 꽉 차셨나요?<br>
-                점심시간에 수줍어서 혼자 밥을 먹거나, 같이 갈 파티원을 구하느라 눈치 보지 마세요.<br>
-                <span class="bg-brandYellow/40 font-bold px-1">SSAFY 16기 광주 1반 동료들</span>과 편안하게 수다 떨며 식사할 준비가 완료되었습니다!
-            </p>
-
-            <!-- Dynamic CTA Buttons in Hero -->
-            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6">
-                <a href="#roulette" onclick="playSound('click')" class="w-full sm:w-auto font-sub text-lg sm:text-xl text-brandDark bg-brandYellow hover:bg-amber-400 transition-colors px-8 py-4 comic-border comic-shadow rounded-xl comic-btn-active text-center whitespace-nowrap">
-                    🎯 뭐 먹을지 모를땐? 돌림판
-                </a>
-                <a href="#cta" onclick="playSound('click')" class="w-full sm:w-auto font-sub text-lg sm:text-xl text-white bg-brandOrange hover:bg-orange-600 transition-colors px-8 py-4 comic-border comic-shadow rounded-xl comic-btn-active text-center whitespace-nowrap">
-                    🍖 "너 내 밥 동료가 돼라!" 신청
-                </a>
-            </div>
-
-            <!-- Dynamic Statistics Badge -->
-            <div id="stats-counter" class="mt-12 inline-flex items-center gap-3 bg-red-100 text-red-800 text-sm sm:text-base font-bold comic-border px-5 py-3 rounded-full comic-shadow-sm max-w-md mx-auto">
-                <i class="fa-solid fa-fire-flame-curved text-brandOrange animate-bounce text-xl"></i>
-                <span>오늘 매칭 대기 중인 동료: <span id="buddy-count-badge" class="text-brandOrange underline text-lg font-sub">3</span>명!</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Intro Section: SSAFY Target customized -->
-    <section id="intro" class="py-16 px-4 md:px-8 border-b-4 border-brandDark bg-white">
-        <div class="max-w-5xl mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                
-                <!-- Left side: Fun Avatar/Comic Panel illustration using pure tailwind styling -->
-                <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative w-72 h-80 bg-brandYellow comic-border comic-shadow-lg rounded-2xl flex flex-col items-center justify-between p-6 rotate-[-2deg] hover:rotate-0 transition-transform">
-                        <div class="absolute -top-6 -right-6 text-6xl rotate-12">🍗</div>
-                        <div class="w-32 h-32 rounded-full border-4 border-brandDark bg-[#FFFDF6] flex items-center justify-center overflow-hidden">
-                            <i class="fa-solid fa-face-laugh-beam text-brandOrange text-7xl"></i>
-                        </div>
-                        <div class="bg-brandDark text-[#FFFDF6] px-4 py-1.5 font-sub text-lg comic-border rounded-lg shadow-md -mt-4 whitespace-nowrap">
-                            대표 밥친구 이진수 (편안함 Lv. 99)
-                        </div>
-                        <p class="font-sub text-center text-brandDark text-sm leading-snug mt-2">
-                            "알고리즘 푸느라 타들어간 위장, 맛있는 밥으로 같이 달래봅시다!"
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white dark:bg-[#222222] p-8 comic-border comic-shadow rounded-2xl text-center py-12 w-full">
+                        <span class="text-5xl block mb-4">🤫🥣</span>
+                        <h4 class="font-heading text-xl sm:text-2xl text-brandDark dark:text-white mb-2 break-keep">아직 밥 친구가 없습니다...</h4>
+                        <p class="font-sub text-gray-500 dark:text-gray-400 text-sm sm:text-base font-bold break-keep">
+                            하단의 신청 폼을 작성해 오늘 광주 1반의 첫 번째 밥 동료가 되어보세요!
                         </p>
                     </div>
-                </div>
+                `;
+                return;
+            }
 
-                <!-- Right side: Storytelling text focusing on seeking eating buddies -->
-                <div class="lg:col-span-7">
-                    <div class="bg-[#FFFCEB] p-6 sm:p-8 comic-border comic-shadow rounded-2xl">
-                        <h2 class="font-heading text-3xl sm:text-4xl text-brandDark mb-4 leading-tight">
-                            "너 내 밥 동료가 돼라! 🏴‍☠️🍖"
-                        </h2>
-                        <h3 class="font-sub text-xl text-brandOrange mb-6">
-                            SSAFY 광주 1반 전용 혼밥 탈출 가이드
-                        </h3>
-                        
-                        <div class="space-y-4 text-gray-700 font-medium leading-relaxed text-sm sm:text-base">
-                            <p>
-                                쉼 없이 몰아치는 파이썬 프로젝트 코딩 실습과 까다로운 알고리즘... 드디어 점심시간이 왔는데 누구랑 밥을 먹어야 할지 매번 눈치 보이고 쓸쓸하셨나요?
-                            </p>
-                            <p class="border-l-4 border-brandOrange pl-4 py-1 italic bg-orange-50 text-brandDark">
-                                "같이 먹을 동료가 없다면 망설임 없이 저를 부르세요! 매운 것만 아니면 어떤 자리든 참여합니다."
-                            </p>
-                            <p>
-                                낯가림이 심해 먼저 "오늘 점심 같이 갈래?"라고 말을 걸지 못하는 광주 1반의 숨은 인재 여러분 모두 환영합니다! 아래 현황판에서 원하는 메이트를 바로 골라 Mattermost DM을 보내보세요!
-                            </p>
+            list.forEach((buddy, idx) => {
+                const card = document.createElement('div');
+                card.className = "wanted-card bg-[#F4ECD8] text-brandDark p-6 pt-10 comic-border comic-shadow rounded-2xl relative hover:scale-[1.02] transition-transform duration-200 border-dashed border-amber-800";
+                
+                const isLunch = buddy.time === "점심식사";
+                const badgeColor = isLunch ? "bg-orange-100 text-brandOrange border-brandOrange" : "bg-yellow-100 text-amber-800 border-brandYellow";
+                const badgeIcon = isLunch ? "🍲 점심식사" : "🍻 저녁 & 반주";
+                const currentBounty = bounties[buddy.slackId] || 30000000;
+
+                card.innerHTML = `
+                    <div class="absolute -top-3 right-4 font-sub text-xs border-2 px-3 py-1 rounded-full ${badgeColor} bg-white font-extrabold shadow-sm">
+                        ${badgeIcon}
+                    </div>
+                    
+                    <div class="text-center mb-4">
+                        <span class="font-heading text-xs text-red-700 tracking-widest block mb-1">🏴‍☠️ WANTED 🏴‍☠️</span>
+                        <h4 class="font-heading text-2xl tracking-wide uppercase text-brandDark border-b-2 border-amber-950/20 pb-2 truncate">${buddy.name}</h4>
+                        <p class="text-xs text-amber-900/60 font-mono mt-1 truncate font-bold">ID: @${buddy.slackId}</p>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-gray-800 font-bold leading-relaxed bg-[#EAE0C7] p-4 rounded-xl border border-dashed border-amber-950/30 min-h-[64px] mb-4 break-words break-keep">
+                        "${buddy.message}"
+                    </p>
+
+                    <div class="text-center mb-4 bg-amber-950/10 py-2 rounded-lg">
+                        <span class="font-heading text-xs text-amber-950 block">CURRENT BOUNTY</span>
+                        <span class="font-heading text-xl text-amber-900">฿ ${currentBounty.toLocaleString()} -</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between pt-2 border-t border-amber-950/20 gap-2">
+                        <span class="text-[10px] sm:text-xs bg-amber-900/10 text-amber-950 px-2.5 py-1.5 rounded-md font-extrabold">
+                            #${buddy.cats || '가리는 것 없음'}
+                        </span>
+                        <div class="flex gap-1.5 shrink-0 ml-auto">
+                            <button onclick="copierWantedBuddy('${buddy.slackId}')" class="text-xs font-heading px-3 py-2 bg-brandYellow text-brandDark border-2 border-brandDark rounded-lg hover:bg-amber-300 transition-colors">
+                                <i class="fa-solid fa-copy"></i> 동료매칭
+                            </button>
+                            <button onclick="deleteBuddy('${buddy.id || idx}')" class="text-xs font-sub px-2.5 py-2 bg-amber-950/25 text-red-700 hover:bg-red-200 border border-transparent rounded-lg transition-colors" title="수배서 철회">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                `;
+                container.appendChild(card);
+            });
+        }
 
-    <!-- Live Buddy Board Section (Real-time Storage Board) -->
-    <section id="board" class="py-16 px-4 md:px-8 border-b-4 border-brandDark bg-orange-50/30">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-12">
-                <span class="bg-brandDark text-brandYellow font-heading text-sm sm:text-md px-4 py-1.5 rounded-full comic-border shadow-sm whitespace-nowrap">LIVE STATUS BOARD</span>
-                <h2 class="font-heading text-3xl sm:text-5xl text-brandDark mt-4">
-                    실시간 밥 친구 대기 현황판 📋
-                </h2>
-                <p class="font-sub text-lg sm:text-xl text-gray-600 mt-2">
-                    현재 한 끼 식사를 기다리고 있는 광주 1반 전사들입니다. 이름을 클릭해 MM ID를 복사해보세요!
-                </p>
-            </div>
+        function copierWantedBuddy(id) {
+            playSound('success');
+            const dummy = document.createElement('textarea');
+            document.body.appendChild(dummy);
+            dummy.value = id;
+            dummy.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummy);
+            
+            // Increment Bounty reward dynamically!
+            const newBounty = incrementBounty(id);
+            renderBuddies();
+            
+            showAlert(`🏴‍☠️ 현상금 상승! @${id} 메이트 복사 완료!<br>마터모스트에서 대화를 시도하고 현상금 ฿ ${newBounty.toLocaleString()} 베리를 쟁취하세요!`, "success");
+            triggerConfetti();
+        }
 
-            <!-- Dynamic Buddy Cards Grid -->
-            <div id="buddy-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Javascript will load dynamic items here -->
-            </div>
-        </div>
-    </section>
+        function deleteBuddy(id) {
+            playSound('click');
+            let list = getBuddies();
+            list = list.filter((buddy, idx) => buddy.id !== id && String(idx) !== id);
+            localStorage.setItem('ssafy_buddies', JSON.stringify(list));
+            renderBuddies();
+            showAlert("동료 수배서가 안전하게 내려갔습니다.", "success");
+        }
 
-    <!-- Strengths Section (강점 카드) -->
-    <section id="strengths" class="py-20 px-4 md:px-8 border-b-4 border-brandDark bg-amber-50/50">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
-                <span class="text-brandOrange font-heading text-lg tracking-wider bg-white px-4 py-1.5 comic-border comic-shadow-sm rounded-full whitespace-nowrap">BEST BUDDY IN SSAFY</span>
-                <h2 class="font-heading text-4xl sm:text-5xl text-brandDark mt-4">
-                    동료 매력 분석표 📊
-                </h2>
-                <p class="font-sub text-xl text-gray-600 mt-2">
-                    함께 식사하며 파이썬 코드 토크부터 가벼운 힐링까지 나눌 동료의 매력!
-                </p>
-            </div>
+        function submitBuddyForm(event) {
+            event.preventDefault();
+            playSound('success');
 
-            <!-- Grid containing 3 Neo-brutalist cards -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                
-                <!-- Card 1: 입맛 맞춤 배려심 -->
-                <div class="bg-white p-8 comic-border comic-shadow rounded-2xl hover:-translate-y-1 transition-transform">
-                    <div class="w-16 h-16 bg-orange-100 rounded-2xl comic-border flex items-center justify-center mb-6">
-                        <i class="fa-solid fa-bowl-food text-brandOrange text-3xl"></i>
-                    </div>
-                    <h3 class="font-sub text-2xl text-brandDark mb-4 whitespace-nowrap">
-                        🍲 당신의 입맛 맞춤 배려
-                    </h3>
-                    <p class="text-gray-600 font-medium leading-relaxed text-sm sm:text-base">
-                        한식, 양식, 일식, 중식, 분식까지 가리는 것 없이 무엇이든 당신의 입맛에 기분 좋게 맞춰줄 수 있습니다. 원하는 메뉴만 말해주세요!
-                    </p>
-                    <div class="mt-6 pt-4 border-t-2 border-dashed border-gray-200">
-                        <span class="text-xs font-bold text-brandOrange bg-orange-50 px-3 py-1.5 rounded-full whitespace-nowrap">
-                            #어디든_오케이 #메뉴양보_왕
-                        </span>
-                    </div>
-                </div>
+            const slackIdInput = document.getElementById('slack-id').value;
+            const mealTime = document.querySelector('input[name="meal-time"]:checked').value;
+            
+            const selectedCats = [];
+            document.querySelectorAll('input[name="food-cat"]:checked').forEach(cb => {
+                selectedCats.push(cb.value);
+            });
+            const catString = selectedCats.length > 0 ? selectedCats.join(', ') : "가리는 것 전혀 없음!";
+            const message = document.getElementById('message').value || "오늘 맛있는 메뉴 골라주시면 기쁘게 동행하겠습니다!";
 
-                <!-- Card 2: 밥도 좋고 술도 좋은 유연함 -->
-                <div class="bg-white p-8 comic-border comic-shadow rounded-2xl hover:-translate-y-1 transition-transform">
-                    <div class="w-16 h-16 bg-yellow-100 rounded-2xl comic-border flex items-center justify-center mb-6">
-                        <i class="fa-solid fa-beer-mug-empty text-brandYellow text-3xl"></i>
-                    </div>
-                    <h3 class="font-sub text-2xl text-brandDark mb-4 whitespace-nowrap">
-                        🍻 밥, 반주 모두 환영!
-                    </h3>
-                    <p class="text-gray-600 font-medium leading-relaxed text-sm sm:text-base">
-                        든든하게 한 끼 채우는 점심 식사는 물론, 지친 실습 끝난 저녁에 시원하게 맥주나 소주 한잔 기울이는 힐링 반주 타임도 언제나 함께 달릴 수 있습니다.
-                    </p>
-                    <div class="mt-6 pt-4 border-t-2 border-dashed border-gray-200">
-                        <span class="text-xs font-bold text-brandYellow bg-amber-50 text-amber-800 px-3 py-1.5 rounded-full whitespace-nowrap">
-                            #맥주한잔_오케이 #하루끝_스트레스_타파
-                        </span>
-                    </div>
-                </div>
+            const nameOnly = slackIdInput.split('(')[0].trim();
 
-                <!-- Card 3: 어색함 제로 친근감 -->
-                <div class="bg-white p-8 comic-border comic-shadow rounded-2xl hover:-translate-y-1 transition-transform">
-                    <div class="w-16 h-16 bg-green-100 rounded-2xl comic-border flex items-center justify-center mb-6">
-                        <i class="fa-solid fa-handshake-simple text-emerald-600 text-3xl"></i>
-                    </div>
-                    <h3 class="font-sub text-2xl text-brandDark mb-4 whitespace-nowrap">
-                        🤝 첫 만남의 어색함 제로
-                    </h3>
-                    <p class="text-gray-600 font-medium leading-relaxed text-sm sm:text-base">
-                        처음 만난 동료라고 뚝딱거릴까 걱정하지 마세요. 어색함 없이 바로 편하게 어울릴 수 있는 자연스러운 식사 분위기를 주도해 드립니다.
-                    </p>
-                    <div class="mt-6 pt-4 border-t-2 border-dashed border-gray-200">
-                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1.5 rounded-full whitespace-nowrap">
-                            #아싸인싸_모두대환영 #친근한_말동무
-                        </span>
-                    </div>
-                </div>
+            const list = getBuddies();
+            const newBuddy = {
+                id: Date.now().toString(),
+                name: nameOnly,
+                slackId: slackIdInput,
+                time: mealTime,
+                cats: catString,
+                message: message,
+                date: "오늘"
+            };
+            list.push(newBuddy);
+            localStorage.setItem('ssafy_buddies', JSON.stringify(list));
 
-            </div>
-        </div>
-    </section>
+            renderBuddies();
 
-    <!-- Interactive Menu Selector Section -->
-    <section id="roulette" class="py-16 px-4 md:px-8 border-b-4 border-brandDark bg-brandOrange text-white">
-        <div class="max-w-4xl mx-auto">
-            <div class="text-center mb-10">
-                <span class="bg-brandDark text-brandYellow font-heading text-md sm:text-lg px-4 py-1.5 rounded-full comic-border shadow-sm whitespace-nowrap">의사결정 긴급 처방전</span>
-                <h2 class="font-heading text-3xl sm:text-5xl mt-4">
-                    광주 장덕동 맵찔이 맛집 돌림판 🎡
-                </h2>
-                <p class="font-sub text-lg sm:text-xl text-yellow-200 mt-2">
-                    원하는 카테고리를 고르고 돌림판을 돌려보세요! 나만의 맛집도 직접 추가할 수 있습니다.
-                </p>
-            </div>
+            const mmMessageTemplate = 
+`🍖 *[SSAFY 밥 동료 신청 도착!]* 🏴‍☠️
 
-            <!-- Category Filter Buttons -->
-            <div class="flex flex-wrap justify-center gap-2 mb-6">
-                <button onclick="filterRoulette('전체')" id="btn-filter-전체" class="px-4 py-1.5 bg-brandYellow text-brandDark font-sub text-sm sm:text-base rounded-full comic-border comic-shadow-sm hover:bg-amber-300">전체</button>
-                <button onclick="filterRoulette('한식')" id="btn-filter-한식" class="px-4 py-1.5 bg-white text-brandDark font-sub text-sm sm:text-base rounded-full comic-border comic-shadow-sm hover:bg-gray-100">🍚 한식</button>
-                <button onclick="filterRoulette('양식/일식')" id="btn-filter-양식/일식" class="px-4 py-1.5 bg-white text-brandDark font-sub text-sm sm:text-base rounded-full comic-border comic-shadow-sm hover:bg-gray-100">🍝 일식/양식</button>
-                <button onclick="filterRoulette('분식/기타')" id="btn-filter-분식/기타" class="px-4 py-1.5 bg-white text-brandDark font-sub text-sm sm:text-base rounded-full comic-border comic-shadow-sm hover:bg-gray-100">🍢 분식/기타</button>
-            </div>
+"똑똑! 오늘 같이 밥 동료 할까요?"
+• **신청자 이름/MM ID**: ${slackIdInput}
+• **선호 식사 시간**: ${mealTime} 🍲🍻
+• **먹고 싶은 스타일**: ${catString}
+• **한 마디**: "${message}"
 
-            <div class="bg-white text-brandDark p-6 sm:p-8 comic-border comic-shadow rounded-2xl text-center relative overflow-hidden">
-                <!-- Slot style display screen -->
-                <div class="max-w-md mx-auto bg-gray-100 rounded-xl comic-border p-6 sm:p-8 mb-6 relative">
-                    <div id="roulette-badge" class="absolute top-2 left-1/2 -translate-x-1/2 text-[10px] font-heading tracking-widest text-brandOrange">RECOMMENDED DINING COURSE</div>
-                    <div id="roulette-display" class="font-heading text-2xl sm:text-4xl text-brandOrange tracking-tight py-4">
-                        눌러서 동료랑 갈 식당 뽑기! 👇
-                    </div>
-                    <div id="roulette-location" class="font-sub text-gray-500 text-sm sm:text-lg mt-1 min-h-[30px]">
-                        -
-                    </div>
-                </div>
+_매운 음식은 정중히 사양하는 안심 밥 메이트! 편하게 매칭해주세요!_`;
 
-                <!-- Action Buttons for Spinner -->
-                <div class="flex flex-col sm:flex-row justify-center gap-4 mb-6">
-                    <button id="spin-btn" onclick="spinRoulette()" class="px-8 py-4 font-heading text-xl sm:text-2xl text-brandDark bg-brandYellow hover:bg-amber-400 border-4 border-brandDark comic-shadow rounded-xl comic-btn-active inline-flex items-center justify-center gap-3">
-                        <i class="fa-solid fa-rotate-right animate-spin-slow"></i>
-                        오늘의 코스 뽑기!
-                    </button>
-                </div>
+            document.getElementById('copy-text-box').value = mmMessageTemplate;
+            document.getElementById('modal-backdrop').classList.remove('hidden');
+            triggerConfetti();
+        }
 
-                <!-- Mini Form to Add Custom Restaurant -->
-                <div class="mt-8 border-t-4 border-dashed border-gray-200 pt-6">
-                    <h3 class="font-sub text-lg text-brandOrange mb-3 text-left">💡 장덕동 아는 맛집이 있다면 목록에 추가해보세요!</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <input type="text" id="custom-name" placeholder="식당 및 대표메뉴명 (예: 🍣 정성초밥)" class="p-3 border-2 border-brandDark rounded-xl text-sm font-bold">
-                        <input type="text" id="custom-loc" placeholder="위치 정보 (예: 장덕도서관 인근)" class="p-3 border-2 border-brandDark rounded-xl text-sm font-bold">
-                        <select id="custom-category" class="p-3 border-2 border-brandDark rounded-xl font-sub text-sm">
-                            <option value="한식">🍚 한식</option>
-                            <option value="양식/일식">🍝 양식/일식</option>
-                            <option value="분식/기타">🍢 분식/기타</option>
-                        </select>
-                    </div>
-                    <button onclick="addCustomRestaurant()" class="mt-4 px-6 py-2.5 font-sub text-sm bg-brandDark text-white rounded-lg hover:bg-gray-800 comic-shadow-sm border-2 border-brandDark comic-btn-active">
-                        ⚡ 맛집 리스트에 추가
-                    </button>
-                </div>
+        function closeModal() {
+            playSound('click');
+            document.getElementById('modal-backdrop').classList.add('hidden');
+            document.getElementById('buddy-form').reset();
+        }
 
-                <!-- Explanation / Location helper text -->
-                <p class="mt-6 text-xs text-gray-400 font-medium">
-                    📍 광주 광산구 장덕동 (수완지구) 내 맵지 않고 부담 없이 밥 친구와 대화 나누기 좋은 식당 리스트입니다.
-                </p>
-            </div>
-        </div>
-    </section>
+        function copyToClipboard() {
+            playSound('success');
+            const textBox = document.getElementById('copy-text-box');
+            textBox.select();
+            textBox.setSelectionRange(0, 99999);
+            
+            try {
+                document.execCommand('copy');
+                const toast = document.getElementById('toast-message');
+                toast.classList.remove('opacity-0');
+                toast.classList.add('opacity-100');
+                setTimeout(() => {
+                    toast.classList.remove('opacity-100');
+                    toast.classList.add('opacity-0');
+                }, 3000);
+            } catch (err) {
+                console.error("Failed to copy");
+            }
+        }
 
-    <script>
-        // Expanded list of 18 non-spicy food options suitable around Jangdeok-dong, Gwangju with categories
         const defaultMenus = [
-            { name: "🍖 보들보들 보쌈 정식", location: "항아리보쌈 수완점 (장덕동 먹자골목)", cat: "한식" },
-            { name: "🍲 맑고 개운한 국밥", location: "현대옥 수완점 (장덕동 상가 단지)", cat: "한식" },
+            { name: "🍖 보들보들 보쌈 정식", location: "동백보쌈칼국수 (수완지구 가성비 핫플)", cat: "한식" },
+            { name: "🍲 LA갈비 & 전복 솥밥", location: "바른곳간 솥밥이야기 (장덕동 풍영로200번길 21)", cat: "한식" },
             { name: "🍣 고소한 모듬 초밥", location: "수완초밥 (장덕동 수완 우미린 2차 부근)", cat: "양식/일식" },
-            { name: "🥩 겉바속촉 숯불 돈카츠", location: "정동 수완점 (장덕동 먹거리 골목)", cat: "양식/일식" },
-            { name: "🥟 맑은 육수 고기만두전골", location: "밀가손칼국수 (장덕도서관 부근)", cat: "한식" },
+            { name: "🥩 겉바속촉 숯불 돈카츠", location: "정동 수완점 (수완지구 먹거리 골목)", cat: "양식/일식" },
+            { name: "🥟 든든한 쌈밥정식", location: "수완직화쌈밥맛집 광주본점 (장신로20번안길 36-5)", cat: "한식" },
             { name: "🍛 명품 갈비 솥밥", location: "솔솥 수완점 (수완지구대 먹자골목 안쪽)", cat: "한식" },
-            { name: "🍤 바삭한 모듬 텐동", location: "요쿠야마치 수완점", cat: "양식/일식" },
-            { name: "🥬 고소하고 아삭한 상추튀김", location: "장덕동 동네 분식맛집 (장덕초등학교 건너편)", cat: "분식/기타" },
-            { name: "🍜 부드러운 양지 쌀국수", location: "에이시아 수완점 (성덕공원 맞은편)", cat: "분식/기타" },
-            { name: "🍜 깊은 국물의 돈코츠 라멘", location: "라멘티스트 (장덕동 행정복지센터 인근)", cat: "양식/일식" },
-            { name: "🍲 소고기 샤브샤브", location: "소담촌 수완점 (장덕동 롯데아울렛 건너편 2층)", cat: "한식" },
-            { name: "🍝 크림 파스타", location: "OND 수완 (장덕동 분위기 예쁜 레스토랑)", cat: "양식/일식" },
-            { name: "🍛 단짠 수제 간장 장조림 덮밥", location: "핵밥 수완점 (롯데마트 수완점 4층)", cat: "한식" },
-            { name: "🥣 부드러운 들깨수제비", location: "다정들깨수제비 (장덕동 성덕마을 아늑한 식당)", cat: "한식" },
+            { name: "🍤 바삭한 돈까스 뷔페", location: "돈페 수완점 (장덕동 풍영로 200번길 81)", cat: "양식/일식" },
+            { name: "🥬 황게장 정식 백반", location: "배프로게장백반 (수완지구 정갈한 한식)", cat: "한식" },
+            { name: "🍜 정통 태국식 쌀국수", location: "나나방콕 광주수완점 (수완동 동네 핫플)", cat: "분식/기타" },
+            { name: "🍜 일본식 냉소바 & 돈카츠", location: "유소바 (수완지구 핫플레이스 데이트코스)", cat: "양식/일식" },
+            { name: "🍲 소고기 샤브샤브", location: "샤브마니아 광주수완점 (무한 샐러드바 가성비 최고)", cat: "한식" },
+            { name: "🍝 불장난 파스타 & 리조또", location: "덕수파스타 광주수완 (수완동 양식 핫플)", cat: "양식/일식" },
+            { name: "🍛 단짠 규동 & 탄탄멘", location: "면식당 광주수완지구점 (수완동 가성비 점심)", cat: "양식/일식" },
+            { name: "🍜 시원한 정통 모밀", location: "고장난소바 (수완지구대 먹자골목 부근 소바 명가)", cat: "분식/기타" },
             { name: "🥪 아보카도 포케 & 샐러드", location: "보울레시피 수완점 (장덕동 카페거리 골목)", cat: "분식/기타" },
-            { name: "🧀 불고기 파니니", location: "브런치 카페 브라운힐 (성덕마을 어귀)", cat: "분식/기타" },
-            { name: "🍢 가래떡 떡볶이와 오뎅탕", location: "우리할매떡볶이 수완점", cat: "분식/기타" },
-            { name: "🐟 고등어 화덕구이", location: "달빛에구운고등어 수완점", cat: "한식" }
+            { name: "🥩 육즙 팡팡 삼겹살", location: "종착역 수완점 (수완지구 삼겹살 핫플)", cat: "한식" },
+            { name: "🍢 퓨전 아시안 중식", location: "왕산식당 (수완지구 마라 & 중식 핫플)", cat: "분식/기타" },
+            { name: "🐟 겉바속촉 고등어 화덕구이", location: "달빛에구운고등어 수완점 (장덕동 외곽 메인도로)", cat: "한식" },
+            { name: "🥩 육즙 가득 참숯갈비", location: "무등숯불갈비 수완점 (명품 숯불 돼지갈비 전문)", cat: "한식" },
+            { name: "🥓 생고기와 파지냉면", location: "광주1번정육식당 수완지구점 (고소한 한우 특선)", cat: "한식" },
+            { name: "🍗 마늘 폭탄 삼미통닭", location: "삼덕통닭 광주수완점 (바삭하고 가성비 훌륭한 치킨)", cat: "분식/기타" },
+            { name: "🥩 볏짚 한돈 목살 구이", location: "온담 수완지구점 (정갈한 한돈 숯불 구이 명소)", cat: "한식" },
+            { name: "🍝 목살 스테이크 샐러드", location: "서가앤쿡 광주수완점 (패밀리 양식 플레이트)", cat: "양식/일식" },
+            { name: "🥩 불맛 가득 양념 갈매기살", location: "부산갈매기 광주수완점 (직화 갈매기살 구이 전문)", cat: "한식" },
+            { name: "🍲 소고기 소담 샤브뷔페", location: "마루샤브 광주수완점 (샐러드바가 푸짐한 한식 샤브)", cat: "한식" },
+            { name: "🥩 달달한 숯불 돼지갈비", location: "김금자숯불갈비 수완점 (가성비 좋은 숯불 갈비)", cat: "한식" },
+            { name: "🥩 돌판 구이 명품 한우", location: "꾸석지돌판한우 수완점 (돌판 프리미엄 한우구이)", cat: "한식" },
+            { name: "🍕 하프앤하프 시그니처 피자", location: "라라코스트 광주수완점 (가성비 좋은 패밀리레스토랑)", cat: "양식/일식" },
+            { name: "🌶️ 직화 매콤 무뼈 닭발", location: "수완닭발장수 (수완동 매콤한 국물닭발 야식)", cat: "분식/기타" },
+            { name: "🍤 가성비 수제 카츠 & 냉모밀", location: "최고당돈가스 광주수완점 (가성비 일식 수제돈까스)", cat: "양식/일식" },
+            { name: "🥯 후르츠 산도 & 대왕 베이글", location: "키리키리베이커리하우스 (수완동 디저트&베이글 카페)", cat: "분식/기타" },
+            { name: "🥩 토마호크 왕 돈카츠", location: "오유미당 광주수완점 (토마호크 돈카츠와 쌀국수)", cat: "양식/일식" },
+            { name: "🍲 한우 소고기 미역국 정찬", location: "팔도미역 광주첨단수완지구점 (든든한 명품 미역국)", cat: "한식" },
+            { name: "🥩 바삭두툼 고구마 치즈카츠", location: "정성카츠 광주수완지구점 (두툼한 프리미엄 카츠)", cat: "양식/일식" },
+            { name: "🥩 제주 흑돼지 안심카츠", location: "청담카츠 수완점 (수제 흑돼지 카츠 전문)", cat: "양식/일식" },
+            { name: "🍢 가성비 모듬 어묵탕과 전", location: "우리동네포장마차 (수완동 가성비 로컬 실내포차)", cat: "분식/기타" },
+            { name: "🍲 뼈 가득 명품 뼈해장국", location: "어등뼈해장국보쌈 수완점 (얼큰한 우거지 뼈해장국)", cat: "한식" },
+            { name: "🥩 믿고 먹는 명품 삼겹살", location: "하남돼지집 광주수완점 (고기 구워주는 프리미엄 삼겹살)", cat: "한식" }
         ];
 
         let currentCategory = '전체';
         let isSpinning = false;
         
-        // Load custom restaurants from localStorage if exist
         function getRestaurantPool() {
             const saved = localStorage.getItem('ssafy_restaurants');
             if (saved) {
@@ -506,19 +1242,19 @@
             playSound('click');
             currentCategory = category;
             
-            // UI Button Active State
             const filterButtons = ['전체', '한식', '양식/일식', '분식/기타'];
             filterButtons.forEach(cat => {
                 const btn = document.getElementById(`btn-filter-${cat}`);
                 if (cat === category) {
-                    btn.className = "px-4 py-1.5 bg-brandYellow text-brandDark font-sub text-sm sm:text-base rounded-full comic-border comic-shadow-sm";
+                    btn.className = "px-4 py-2 bg-brandYellow text-brandDark font-sub text-sm sm:text-base rounded-full comic-border comic-shadow-sm font-bold";
                 } else {
-                    btn.className = "px-4 py-1.5 bg-white text-brandDark font-sub text-sm sm:text-base rounded-full comic-border comic-shadow-sm hover:bg-gray-100";
+                    btn.className = "px-4 py-2 bg-white dark:bg-[#121212] text-brandDark dark:text-[#FFFDF6] font-sub text-sm sm:text-base rounded-full comic-border comic-shadow-sm hover:bg-gray-100 dark:hover:bg-[#262626] transition-all font-bold";
                 }
             });
 
             document.getElementById('roulette-display').innerText = `${category} 음식 대기 중!`;
             document.getElementById('roulette-location').innerText = '-';
+            document.getElementById('map-link-btn').classList.add('hidden'); // Hide map button initially
         }
 
         function addCustomRestaurant() {
@@ -527,7 +1263,7 @@
             const category = document.getElementById('custom-category').value;
 
             if (!name || !loc) {
-                alert("식당 명칭과 맛집 위치를 모두 입력해 주세요!");
+                showAlert("식당 명칭과 맛집 위치를 모두 입력해 주세요!", "error");
                 return;
             }
 
@@ -537,21 +1273,23 @@
 
             document.getElementById('custom-name').value = '';
             document.getElementById('custom-loc').value = '';
-            playSound('success');
+            
+            showAlert(`🎉 ${name} 리스트 등록 완료!`, "success");
             triggerConfetti();
             
-            document.getElementById('roulette-display').innerText = `🎉 ${name} 등록 완료!`;
-            document.getElementById('roulette-location').innerText = `위치: ${loc} | 카테고리: ${category}`;
+            // Log addition
+            updateLiveActivity(`💡 누군가 새로운 숨은 맛집 '${name}'를 지도첩에 등록했습니다!`);
         }
 
+        // Advanced Wheel Spinning with easing deceleration & sound speed sync
         function spinRoulette() {
             if (isSpinning) return;
             
             const pool = getRestaurantPool();
-            const filteredPool = currentCategory === '전체' ? pool : pool.filter(item => item.cat === currentCategory);
+            const filteredPool = (currentCategory === '전체' ? pool : pool.filter(item => (item.cat || "한식") === currentCategory));
 
             if (filteredPool.length === 0) {
-                alert(`${currentCategory} 카테고리에 등록된 식당이 없습니다! 먼저 등록해주세요.`);
+                showAlert(`${currentCategory} 카테고리에 등록된 식당이 없습니다! 먼저 등록해주세요.`, "error");
                 return;
             }
 
@@ -560,383 +1298,373 @@
             const display = document.getElementById('roulette-display');
             const loc = document.getElementById('roulette-location');
             const btn = document.getElementById('spin-btn');
+            const mapBtn = document.getElementById('map-link-btn');
             
             btn.disabled = true;
             btn.classList.add('opacity-80');
-            
-            let counter = 0;
-            const maxCycles = 15;
-            
-            // Fast interval for slot-machine scrolling effect
-            const timer = setInterval(() => {
-                playSound('spin');
-                const randomMenu = filteredPool[Math.floor(Math.random() * filteredPool.length)];
-                display.innerText = randomMenu.name;
-                loc.innerText = randomMenu.location;
+            mapBtn.classList.add('hidden'); // Hide maps link during spin
+
+            let currentInterval = 40; // Initial ultra-fast tick interval (ms)
+            const friction = 1.25; // Speed decay rate
+            let finalSelection;
+
+            function tick() {
+                finalSelection = filteredPool[Math.floor(Math.random() * filteredPool.length)];
                 
-                counter++;
-                if (counter >= maxCycles) {
-                    clearInterval(timer);
-                    const finalMenu = filteredPool[Math.floor(Math.random() * filteredPool.length)];
-                    display.innerText = finalMenu.name;
-                    loc.innerText = `추천 장소: ${finalMenu.location} [${finalMenu.cat}]`;
+                display.className = "font-heading text-2xl sm:text-4xl text-brandOrange dark:text-brandYellow tracking-tight py-4 leading-tight animate-pulse break-keep";
+                display.innerText = finalSelection.name;
+                loc.className = "font-sub text-gray-700 dark:text-gray-300 text-sm sm:text-lg mt-2 min-h-[30px] leading-snug break-keep";
+                loc.innerText = finalSelection.location;
+
+                const pitch = Math.max(0.5, 2 - (currentInterval / 250));
+                playSound('spin', pitch);
+
+                currentInterval = currentInterval * friction;
+
+                if (currentInterval < 550) {
+                    setTimeout(tick, currentInterval);
+                } else {
+                    // Final Stop!
+                    display.className = "font-heading text-3.5xl sm:text-5xl text-red-600 dark:text-brandYellow tracking-tight py-4 leading-tight scale-105 transition-transform font-extrabold break-keep";
+                    display.innerText = finalSelection.name;
                     
+                    const itemCat = finalSelection.cat || "한식";
+                    loc.innerHTML = `<span class="bg-brandYellow/30 dark:bg-amber-950/40 px-2 py-1 rounded-md text-brandDark dark:text-amber-200 font-bold break-keep">📍 추천 장소: ${finalSelection.location} [${itemCat}]</span>`;
+                    
+                    // clean restaurant name for Naver Map
+                    let restaurantName = finalSelection.location.split('(')[0].trim();
+                    restaurantName = restaurantName.replace(/[\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|[\u2011-\u26FF]|\uD83E[\uDD00-\uDFFF]/g, '').trim();
+                    
+                    let searchKeyword = restaurantName;
+                    if (!searchKeyword.includes('광주') && !searchKeyword.includes('수완')) {
+                        searchKeyword = '광주 장덕동 ' + searchKeyword;
+                    }
+
+                    mapBtn.href = `https://map.naver.com/v5/search/${encodeURIComponent(searchKeyword)}`;
+                    mapBtn.classList.remove('hidden');
+
                     playSound('success');
                     triggerConfetti();
                     
                     isSpinning = false;
                     btn.disabled = false;
                     btn.classList.remove('opacity-80');
+
+                    // Simulated feed report
+                    updateLiveActivity(`🎯 룰렛을 굴려 '${restaurantName}' 식당이 지목되었습니다! 군침이 도는군요.`);
                 }
-            }, 110);
+            }
+
+            tick();
         }
-    </script>
 
-    <!-- Action / Request Form (동료 신청하기) -->
-    <section id="cta" class="py-20 px-4 md:px-8 border-b-4 border-brandDark bg-[#FFFDF6]">
-        <div class="max-w-3xl mx-auto">
-            <div class="text-center mb-12">
-                <span class="text-brandDark font-heading text-lg tracking-wider bg-brandYellow px-4 py-1.5 comic-border comic-shadow-sm rounded-full whitespace-nowrap">JOIN THE CREW</span>
-                <h2 class="font-heading text-4xl sm:text-5xl text-brandDark mt-4">
-                    밥 동료 지원하기 🍖
-                </h2>
-                <p class="font-sub text-xl text-brandOrange mt-2">
-                    "오늘 한 끼, 혹은 시원하게 저녁 반주 하실래요? 가볍게 메시지를 보내보세요!"
-                </p>
-            </div>
-
-            <!-- Form Wrapper with Neo-brutalist border -->
-            <form id="buddy-form" onsubmit="submitBuddyForm(event)" class="bg-white p-6 sm:p-10 comic-border comic-shadow rounded-2xl space-y-6">
-                
-                <!-- Mattermost Name / ID field (Updated to Name/MM ID) -->
-                <div>
-                    <label class="block font-sub text-xl text-brandDark mb-2" for="slack-id">
-                        1. 당신의 이름 또는 Mattermost (MM) ID <span class="text-brandOrange">*</span>
-                    </label>
-                    <input type="text" id="slack-id" required placeholder="예: 홍길동 (광주 1반) 또는 gildong.hong" 
-                           class="w-full p-4 comic-border rounded-xl text-lg font-medium focus:outline-none focus:ring-4 focus:ring-brandOrange focus:border-brandDark">
-                </div>
-
-                <!-- Choice of meal selection -->
-                <div>
-                    <label class="block font-sub text-xl text-brandDark mb-2">
-                        2. 언제 함께 드실 건가요? <span class="text-brandOrange">*</span>
-                    </label>
-                    <div class="grid grid-cols-2 gap-4">
-                        <label class="comic-border p-4 rounded-xl flex items-center justify-center gap-2 cursor-pointer bg-orange-50/50 hover:bg-orange-100 transition-colors">
-                            <input type="radio" name="meal-time" value="점심식사" checked class="accent-brandOrange h-5 w-5">
-                            <span class="font-sub text-sm sm:text-lg text-brandDark whitespace-nowrap">점심식사 🍲</span>
-                        </label>
-                        <label class="comic-border p-4 rounded-xl flex items-center justify-center gap-2 cursor-pointer bg-yellow-50/50 hover:bg-yellow-100 transition-colors">
-                            <input type="radio" name="meal-time" value="저녁 & 반주" class="accent-brandOrange h-5 w-5">
-                            <span class="font-sub text-sm sm:text-lg text-brandDark whitespace-nowrap">저녁 & 반주 🍻</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Custom Menu Vibe -->
-                <div>
-                    <label class="block font-sub text-xl text-brandDark mb-2">
-                        3. 오늘 끌리는 음식 스타일은? (복수 선택 가능)
-                    </label>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <label class="comic-border p-3 rounded-lg flex items-center gap-2 cursor-pointer bg-white hover:bg-gray-50">
-                            <input type="checkbox" name="food-cat" value="든든한 한식" class="accent-brandOrange rounded h-4 w-4">
-                            <span class="font-medium text-brandDark text-sm sm:text-base whitespace-nowrap">한식 🍚</span>
-                        </label>
-                        <label class="comic-border p-3 rounded-lg flex items-center gap-2 cursor-pointer bg-white hover:bg-gray-50">
-                            <input type="checkbox" name="food-cat" value="깔끔한 양식/일식" class="accent-brandOrange rounded h-4 w-4">
-                            <span class="font-medium text-brandDark text-sm sm:text-base whitespace-nowrap">양식/일식 🍝</span>
-                        </label>
-                        <label class="comic-border p-3 rounded-lg flex items-center gap-2 cursor-pointer bg-white hover:bg-gray-50">
-                            <input type="checkbox" name="food-cat" value="부드러운 중식" class="accent-brandOrange rounded h-4 w-4">
-                            <span class="font-medium text-brandDark text-sm sm:text-base whitespace-nowrap">중식 🥟</span>
-                        </label>
-                        <label class="comic-border p-3 rounded-lg flex items-center gap-2 cursor-pointer bg-white hover:bg-gray-50">
-                            <input type="checkbox" name="food-cat" value="간편한 분식/브런치" class="accent-brandOrange rounded h-4 w-4">
-                            <span class="font-medium text-brandDark text-sm sm:text-base whitespace-nowrap">분식 🍢</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Short Message -->
-                <div>
-                    <label class="block font-sub text-xl text-brandDark mb-2" for="message">
-                        4. 함께 식사할 밥 친구(나)에게 남기고 싶은 한 마디
-                    </label>
-                    <textarea id="message" rows="3" placeholder="오늘 파이썬 실습 마무리하고 시원하게 밥 한 끼 같이 먹어요! / 먼저 말 걸기 쑥스러웠는데 맛있는 것 먹으러 가요!" 
-                              class="w-full p-4 comic-border rounded-xl text-lg font-medium focus:outline-none focus:ring-4 focus:ring-brandOrange focus:border-brandDark"></textarea>
-                </div>
-
-                <!-- Copy-to-clipboard backup warning info with Mattermost theme -->
-                <div class="bg-amber-50 p-4 rounded-xl comic-border text-xs sm:text-sm text-amber-900 flex gap-2 items-start">
-                    <i class="fa-solid fa-circle-info text-brandYellow text-lg mt-0.5"></i>
-                    <div>
-                        <span class="font-bold">안심 메시지 시스템:</span> 신청이 제출되면 현황판에 실시간 등록됨과 동시에, 밥 친구 동료에게 보낼 수 있는 예쁘게 정리된 마터모스트(MM) 전송 전용 메시지가 자동 생성됩니다!
-                    </div>
-                </div>
-
-                <!-- Submit Button -->
-                <button type="submit" class="w-full py-4 text-center font-heading text-xl sm:text-2xl text-white bg-brandOrange hover:bg-orange-600 transition-colors comic-border comic-shadow rounded-xl comic-btn-active">
-                    🚀 밥 메이트 모험 신청하기
-                </button>
-            </form>
-        </div>
-    </section>
-
-    <!-- Custom Comic Modal Box for RSVP/DM Form Results -->
-    <div id="modal-backdrop" class="fixed inset-0 bg-brandDark/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-white w-full max-w-lg comic-border comic-shadow-lg rounded-2xl p-6 relative">
-            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-500 hover:text-brandDark text-2xl">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            
-            <div class="text-center mb-6">
-                <span class="text-5xl">🍖🔥</span>
-                <h3 class="font-heading text-3xl text-brandOrange mt-3">신청 메시지 자동 완성!</h3>
-                <p class="font-sub text-lg text-brandDark mt-1">우리 이제 정식 밥 동료가 될 수 있습니다!</p>
-            </div>
-
-            <!-- Pre-formatted text block so users can copy as copy-to-clipboard with ease -->
-            <div class="bg-gray-100 p-4 rounded-xl comic-border mb-6">
-                <p class="text-xs font-bold text-gray-400 mb-2 uppercase tracking-wide">📬 Mattermost(MM) 발송용 메시지 (복사 가능)</p>
-                <textarea id="copy-text-box" readonly class="w-full h-36 bg-transparent border-0 outline-none text-brandDark font-mono text-sm leading-relaxed resize-none"></textarea>
-            </div>
-
-            <!-- Buttons inside Modal -->
-            <div class="flex flex-col sm:flex-row gap-3">
-                <button onclick="copyToClipboard()" class="flex-1 py-3 font-sub text-lg bg-brandYellow hover:bg-amber-400 border-2 border-brandDark rounded-xl comic-shadow-sm comic-btn-active flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-copy"></i> 메시지 복사하기
-                </button>
-                <button onclick="closeModal()" class="flex-1 py-3 font-sub text-lg bg-brandDark text-[#FFFDF6] hover:bg-gray-800 border-2 border-brandDark rounded-xl comic-shadow-sm comic-btn-active">
-                    완료! 창 닫기
-                </button>
-            </div>
-            
-            <!-- Toast Feedback in Modal -->
-            <div id="toast-message" class="text-center text-xs font-bold text-emerald-600 mt-4 h-4 opacity-0 transition-opacity">
-                클립보드에 복사 완료! 이제 마터모스트(MM) 대화방에 붙여넣어 보세요!
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // Mock default database for realistic presentation
-        const mockBuddies = [
-            { id: "1", name: "김싸피", slackId: "kim.ssafy", time: "점심식사", cats: "든든한 한식", message: "알고리즘 관통하느라 기력이 부족합니다. 갈비탕 메이트 구해요!", date: "오늘" },
-            { id: "2", name: "박코딩", slackId: "park.coding", time: "저녁 & 반주", cats: "깔끔한 양식/일식", message: "실습 다 끝내고 장덕동 안쪽에서 가볍게 하이볼 한잔 하실 분 모집!", date: "오늘" },
-            { id: "3", name: "이진수", slackId: "jinsoo.lee", time: "점심식사", cats: "간편한 분식/브런치", message: "맛있고 어색하지 않은 수다 타임 보장합니다!", date: "오늘" }
+        // ==========================================
+        // 🔮 CREATIVE UPGRADE A: BAB-TI PERSONALITY TEST
+        // ==========================================
+        const quizQuestions = [
+            {
+                q: "점심시간 종이 울리자마자 나의 본능적인 행동은?",
+                opts: [
+                    { t: "🍖 고기 반찬이나 자극적인 향을 맡고 무조건 돌진한다!", score: "luffy" },
+                    { t: "🍊 최대한 깔끔하고 영양 밸런스 좋은 가성비 맛집을 서치한다.", score: "nami" }
+                ]
+            },
+            {
+                q: "식사 테이블에서 내가 주로 꺼내는 대화 주제는?",
+                opts: [
+                    { t: "🧪 오늘 막힌 파이썬 코드 에러와 알고리즘 정공법 토론", score: "sanji" },
+                    { t: "🍺 어제 본 재미있는 예능 이야기나 가벼운 릴스 개그 농담", score: "zoro" }
+                ]
+            },
+            {
+                q: "힘든 프로젝트 실습이 끝난 후 저녁 반주(맥주 한잔)에 대한 내 신조는?",
+                // High readable contrast options
+                opts: [
+                    { t: "🍻 하루의 모든 빌어먹을 스트레스를 한 번에 날려줄 생명수다!", score: "zoro" },
+                    { t: "🥤 깔끔하고 건강한 제로 탄산음료 한 캔이면 대만족이다.", score: "sanji" }
+                ]
+            },
+            {
+                q: "식사가 끝난 후 디저트 타임을 가질 때 나는?",
+                opts: [
+                    { t: "☕ 밥값은 아껴도 시그니처 감성 카페 투어는 무조건 가야지!", score: "luffy" },
+                    { t: "🍦 가성비 메가커피나 아이스크림 하나 입에 물고 성덕공원 산책!", score: "nami" }
+                ]
+            }
         ];
 
-        // Fetch registered buddies
-        function getBuddies() {
-            const saved = localStorage.getItem('ssafy_buddies');
-            if (saved) {
-                try {
-                    return JSON.parse(saved);
-                } catch(e) {
-                    return mockBuddies;
+        const quizResults = {
+            luffy: {
+                title: "밀짚모자 루피형 👒",
+                desc: "맛있는 음식(특히 고기!)만 보면 앞뒤 안 가리고 침을 질질 흘리는 진정한 육식파 해적단의 선장형 동료입니다! 식당을 정할 때 결정 장애가 거의 없으며, 맛있는 한 끼를 위해서라면 먼 길도 기꺼이 도보로 행군할 열정을 지녔습니다.",
+                helper: "고기만 있으면 어디든 항해한다! 오늘 든든한 고기 한끼 함께하실 동료 구함!",
+                cat: "든든한 한식"
+            },
+            zoro: {
+                title: "삼도류 부선장 조로형 ⚔️",
+                desc: "조용하지만 시원시원한 반주 타임이나 진한 저녁 식사를 가장 사랑하는 낭만파 동료입니다! 밥 먹을 때 시끄럽게 떠들지 않아도 편안하며, 하루 끝 가벼운 소맥 한 잔이나 맥주로 깊은 우정을 쌓고 싶어 하는 매력 넘치는 의리 해적입니다.",
+                helper: "오늘 하루 알고리즘 푸느라 다들 수고하셨습니다. 시원하게 저녁 반주 한잔 달리며 모험합시다!",
+                cat: "깔끔한 양식/일식"
+            },
+            sanji: {
+                title: "명품 요리사 상디형 🚬",
+                desc: "미식을 사랑하고 깔끔한 위생과 훌륭한 식감 구별을 아는 감각적인 트렌디 푸드파이터입니다! 메뉴 선택이 아주 디테일하며, 주변 동료가 편하게 식사할 수 있도록 수저를 챙겨주고 물을 채워주는 숨겨진 매너의 소유자입니다.",
+                helper: "부드럽고 소화 잘 되는 맛있는 식사 코스 제가 에스코트하겠습니다. 같이 밥 먹어요!",
+                cat: "부드러운 중식"
+            },
+            nami: {
+                title: "천재 항해사 나미형 🍊",
+                desc: "가성비와 최고의 동선을 극한으로 설계하는 똑똑한 자산 관리형 알뜰살뜰 항해사 동료입니다! 수완지구 맛집의 세일 혜택, 포인트 적립, 그리고 후식 테이크아웃 할인 루트까지 최적화 계산이 완료되어 있어 함께하면 지갑이 행복합니다.",
+                helper: "동선 깔끔하고 가성비 꽉 찬 완벽한 장덕동 맛집 루트 다 짜놨습니다. 몸만 오세요!",
+                cat: "간편한 분식/브런치"
+            }
+        };
+
+        let currentQuizIndex = 0;
+        let quizScores = { luffy: 0, zoro: 0, sanji: 0, nami: 0 };
+        let quizResultType = "luffy";
+
+        function startQuiz() {
+            playSound('click');
+            currentQuizIndex = 0;
+            quizScores = { luffy: 0, zoro: 0, sanji: 0, nami: 0 };
+            document.getElementById('quiz-intro-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-play-screen').classList.remove('hidden');
+            showQuizQuestion();
+        }
+
+        function showQuizQuestion() {
+            const data = quizQuestions[currentQuizIndex];
+            document.getElementById('quiz-progress-text').innerText = `질문 ${currentQuizIndex + 1} / 4`;
+            document.getElementById('quiz-progress-bar').style.width = `${(currentQuizIndex + 1) * 25}%`;
+            document.getElementById('quiz-question-text').innerText = data.q;
+            document.getElementById('quiz-opt-0').innerText = data.opts[0].t;
+            document.getElementById('quiz-opt-1').innerText = data.opts[1].t;
+        }
+
+        function answerQuestion(optionIdx) {
+            playSound('click');
+            const scoreKey = quizQuestions[currentQuizIndex].opts[optionIdx].score;
+            quizScores[scoreKey]++;
+            
+            currentQuizIndex++;
+            if (currentQuizIndex < quizQuestions.length) {
+                showQuizQuestion();
+            } else {
+                calculateQuizResult();
+            }
+        }
+
+        function calculateQuizResult() {
+            // Find key with max score
+            let maxKey = "luffy";
+            let maxScore = -1;
+            for (const key in quizScores) {
+                if (quizScores[key] > maxScore) {
+                    maxScore = quizScores[key];
+                    maxKey = key;
                 }
             }
-            // Set initial state
-            localStorage.setItem('ssafy_buddies', JSON.stringify(mockBuddies));
-            return mockBuddies;
-        }
-
-        // Render Buddies Board
-        function renderBuddies() {
-            const list = getBuddies();
-            const container = document.getElementById('buddy-grid');
-            const badge = document.getElementById('buddy-count-badge');
             
-            badge.innerText = list.length;
-            container.innerHTML = '';
-
-            list.forEach((buddy, idx) => {
-                const card = document.createElement('div');
-                card.className = "bg-white p-6 comic-border comic-shadow rounded-2xl relative hover:scale-[1.02] transition-transform duration-200";
-                
-                // Color coding tags based on meal time
-                const isLunch = buddy.time === "점심식사";
-                const badgeColor = isLunch ? "bg-orange-100 text-brandOrange border-brandOrange" : "bg-yellow-100 text-amber-800 border-brandYellow";
-                const badgeIcon = isLunch ? "🍲 점심식사" : "🍻 저녁 & 반주";
-
-                card.innerHTML = `
-                    <div class="absolute -top-3 right-4 font-sub text-xs border-2 px-3 py-1 rounded-full ${badgeColor} bg-white font-bold">
-                        ${badgeIcon}
-                    </div>
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-12 h-12 rounded-full border-2 border-brandDark bg-orange-50 flex items-center justify-center text-2xl">
-                            ${isLunch ? '🍙' : '🍺'}
-                        </div>
-                        <div>
-                            <h4 class="font-heading text-lg text-brandDark">${buddy.name}</h4>
-                            <p class="text-xs text-gray-400 font-mono">MM: @${buddy.slackId}</p>
-                        </div>
-                    </div>
-                    <p class="text-sm text-gray-600 font-medium leading-relaxed bg-gray-50 p-3 rounded-lg border border-dashed border-gray-300 min-h-[60px] mb-4">
-                        "${buddy.message}"
-                    </p>
-                    <div class="flex items-center justify-between pt-2 border-t border-gray-100">
-                        <span class="text-xs bg-gray-100 text-gray-500 px-2 py-1 rounded-md font-bold">
-                            #${buddy.cats || '가리는 것 없음'}
-                        </span>
-                        <div class="flex gap-2">
-                            <button onclick="copyDirectMM('${buddy.slackId}')" class="text-xs font-sub px-3 py-1 bg-brandYellow border-2 border-brandDark rounded-md hover:bg-amber-300 transition-colors">
-                                <i class="fa-solid fa-copy"></i> MM복사
-                            </button>
-                            <button onclick="deleteBuddy('${buddy.id || idx}')" class="text-xs font-sub px-2 py-1 bg-gray-100 text-red-500 hover:bg-red-50 border border-transparent hover:border-red-200 rounded-md transition-colors" title="리스트에서 삭제">
-                                <i class="fa-solid fa-trash-can"></i>
-                            </button>
-                        </div>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        // Action when copying user directly
-        function copyDirectMM(id) {
+            quizResultType = maxKey;
+            const res = quizResults[maxKey];
+            
+            document.getElementById('quiz-play-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.remove('hidden');
+            
+            document.getElementById('quiz-result-title').innerText = res.title;
+            document.getElementById('quiz-result-desc').innerText = res.desc;
+            document.getElementById('quiz-result-helper').innerText = `"${res.helper}"`;
+            
             playSound('success');
-            const dummy = document.createElement('textarea');
-            document.body.appendChild(dummy);
-            dummy.value = id;
-            dummy.select();
-            document.execCommand('copy');
-            document.body.removeChild(dummy);
-            alert(`ID가 복사되었습니다: @${id} \n마터모스트에서 바로 검색해보세요!`);
-        }
-
-        // Action to remove buddy
-        function deleteBuddy(id) {
-            playSound('click');
-            let list = getBuddies();
-            // Handle index delete as backup
-            list = list.filter((buddy, idx) => buddy.id !== id && String(idx) !== id);
-            localStorage.setItem('ssafy_buddies', JSON.stringify(list));
-            renderBuddies();
-        }
-
-        // Submit form handler
-        function submitBuddyForm(event) {
-            event.preventDefault();
-            playSound('success');
-
-            const slackIdInput = document.getElementById('slack-id').value;
-            const mealTime = document.querySelector('input[name="meal-time"]:checked').value;
-            
-            const selectedCats = [];
-            document.querySelectorAll('input[name="food-cat"]:checked').forEach(cb => {
-                selectedCats.push(cb.value);
-            });
-            const catString = selectedCats.length > 0 ? selectedCats.join(', ') : "가리는 것 전혀 없음!";
-            const message = document.getElementById('message').value || "오늘 맛있는 메뉴 골라주시면 기쁘게 동행하겠습니다!";
-
-            // Extract pure name if form is "Name (class)"
-            const nameOnly = slackIdInput.split('(')[0].trim();
-
-            // Save to Local DB
-            const list = getBuddies();
-            const newBuddy = {
-                id: Date.now().toString(),
-                name: nameOnly,
-                slackId: slackIdInput,
-                time: mealTime,
-                cats: catString,
-                message: message,
-                date: "오늘"
-            };
-            list.push(newBuddy);
-            localStorage.setItem('ssafy_buddies', JSON.stringify(list));
-
-            // Reload board dynamically
-            renderBuddies();
-
-            // Formatting neat Mattermost-friendly markdown template
-            const mmMessageTemplate = 
-`🍖 *[SSAFY 밥 동료 신청 도착!]* 🏴‍☠️
-
-"똑똑! 오늘 같이 밥 동료 할까요?"
-• **신청자 이름/MM ID**: ${slackIdInput}
-• **선호 식사 시간**: ${mealTime} 🍲🍻
-• **먹고 싶은 스타일**: ${catString}
-• **한 마디**: "${message}"
-
-_매운 음식은 정중히 사양하는 안심 밥 메이트! 편하게 매칭해주세요!_`;
-
-            document.getElementById('copy-text-box').value = mmMessageTemplate;
-            
-            // Show modal
-            document.getElementById('modal-backdrop').classList.remove('hidden');
             triggerConfetti();
+
+            // simulated ticker
+            updateLiveActivity(`🔮 누군가 성향 테스트에서 전설적인 [${res.title}] 자격을 인증받았습니다!`);
         }
 
-        function closeModal() {
-            playSound('click');
-            document.getElementById('modal-backdrop').classList.add('hidden');
-            // Reset form
-            document.getElementById('buddy-form').reset();
-        }
-
-        function copyToClipboard() {
+        function applyQuizToForm() {
             playSound('success');
-            const textBox = document.getElementById('copy-text-box');
-            textBox.select();
-            textBox.setSelectionRange(0, 99999); // Mobile compatibility
+            const res = quizResults[quizResultType];
             
-            try {
-                document.execCommand('copy');
-                
-                // Show dynamic feedback toast inside modal
-                const toast = document.getElementById('toast-message');
-                toast.classList.remove('opacity-0');
-                toast.classList.add('opacity-100');
-                setTimeout(() => {
-                    toast.classList.remove('opacity-100');
-                    toast.classList.add('opacity-0');
-                }, 3000);
-            } catch (err) {
-                console.error("Failed to copy using old clipboard method");
+            // Auto fill inputs
+            document.getElementById('slack-id').value = `[${res.title.split(' ')[1]}] `;
+            document.getElementById('message').value = res.helper;
+            
+            // Auto check corresponding food category
+            const checkboxes = document.querySelectorAll('input[name="food-cat"]');
+            checkboxes.forEach(cb => {
+                if (cb.value.includes(res.cat.split(' ')[1] || res.cat)) {
+                    cb.checked = true;
+                } else {
+                    cb.checked = false;
+                }
+            });
+
+            showAlert("신청 폼에 나의 BAB-TI 해적 프로필을 자동으로 입혔습니다! 하단 폼으로 이동합니다.", "success");
+            
+            // Smooth scroll to form
+            document.getElementById('cta').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            startQuiz();
+        }
+
+        // ==========================================
+        // 🔮 CREATIVE UPGRADE B: 8-GANG MENU WORLD CUP
+        // ==========================================
+        let wcOriginalPool = [];
+        let wcCurrentRound = [];
+        let wcNextRound = [];
+        let wcMatchIndex = 0;
+        let wcRoundName = "8강"; // "8강", "4강", "결승"
+
+        function toggleSelectMode(mode) {
+            playSound('click');
+            if (mode === 'roulette') {
+                document.getElementById('btn-mode-roulette').className = "px-6 py-3 bg-brandYellow text-brandDark font-heading text-sm sm:text-lg rounded-xl comic-border comic-shadow-sm transition-all";
+                document.getElementById('btn-mode-worldcup').className = "px-6 py-3 bg-white text-brandDark font-heading text-sm sm:text-lg rounded-xl comic-border comic-shadow-sm transition-all hover:bg-gray-100";
+                document.getElementById('mode-roulette-panel').classList.remove('hidden');
+                document.getElementById('mode-worldcup-panel').classList.add('hidden');
+            } else {
+                document.getElementById('btn-mode-worldcup').className = "px-6 py-3 bg-brandYellow text-brandDark font-heading text-sm sm:text-lg rounded-xl comic-border comic-shadow-sm transition-all";
+                document.getElementById('btn-mode-roulette').className = "px-6 py-3 bg-white text-brandDark font-heading text-sm sm:text-lg rounded-xl comic-border comic-shadow-sm transition-all hover:bg-gray-100";
+                document.getElementById('mode-worldcup-panel').classList.remove('hidden');
+                document.getElementById('mode-roulette-panel').classList.add('hidden');
             }
         }
 
-        // Initialize state on window loaded
-        window.onload = function() {
-            renderBuddies();
-        };
+        function startWorldCup() {
+            playSound('click');
+            const pool = getRestaurantPool();
+            
+            // Randomly shuffle and take 8 elements
+            const shuffled = [...pool].sort(() => 0.5 - Math.random());
+            if (shuffled.length < 8) {
+                showAlert("식당 목록에 최소 8개 이상의 맛집이 등록되어 있어야 월드컵을 진행할 수 있습니다!", "error");
+                return;
+            }
+
+            wcOriginalPool = shuffled.slice(0, 8);
+            wcCurrentRound = [...wcOriginalPool];
+            wcNextRound = [];
+            wcMatchIndex = 0;
+            wcRoundName = "8강";
+
+            document.getElementById('worldcup-intro').classList.add('hidden');
+            document.getElementById('worldcup-result').classList.add('hidden');
+            document.getElementById('worldcup-play').classList.remove('hidden');
+
+            loadWorldCupMatch();
+        }
+
+        function loadWorldCupMatch() {
+            document.getElementById('worldcup-match-title').innerText = `⚔️ ${wcRoundName} - 제 ${wcMatchIndex + 1} 경기 ⚔️`;
+            
+            const optA = wcCurrentRound[wcMatchIndex * 2];
+            const optB = wcCurrentRound[wcMatchIndex * 2 + 1];
+
+            document.getElementById('wc-opt-name-0').innerText = optA.name;
+            document.getElementById('wc-opt-loc-0').innerText = optA.location;
+
+            document.getElementById('wc-opt-name-1').innerText = optB.name;
+            document.getElementById('wc-opt-loc-1').innerText = optB.location;
+        }
+
+        function selectWorldCupOption(winnerIdx) {
+            playSound('clash'); // Epic fight sound
+            
+            const selected = wcCurrentRound[wcMatchIndex * 2 + winnerIdx];
+            wcNextRound.push(selected);
+
+            wcMatchIndex++;
+
+            // If we completed the current round
+            if (wcMatchIndex * 2 >= wcCurrentRound.length) {
+                if (wcNextRound.length === 1) {
+                    // We have the Ultimate Champion!
+                    showWorldCupWinner(wcNextRound[0]);
+                } else {
+                    // Move to next round
+                    wcCurrentRound = [...wcNextRound];
+                    wcNextRound = [];
+                    wcMatchIndex = 0;
+                    if (wcCurrentRound.length === 4) {
+                        wcRoundName = "4강";
+                    } else if (wcCurrentRound.length === 2) {
+                        wcRoundName = "💥 대망의 결승전 💥";
+                    }
+                    showAlert(`🏆 축하합니다! ${wcRoundName} 대진표가 재배치되었습니다.`, "success");
+                    loadWorldCupMatch();
+                }
+            } else {
+                loadWorldCupMatch();
+            }
+        }
+
+        function showWorldCupWinner(winner) {
+            document.getElementById('worldcup-play').classList.add('hidden');
+            document.getElementById('worldcup-result').classList.remove('hidden');
+
+            document.getElementById('worldcup-winner-name').innerText = winner.name;
+            document.getElementById('worldcup-winner-loc').innerText = `최종 우승지: ${winner.location}`;
+
+            // clean up restaurant name
+            let restaurantName = winner.location.split('(')[0].trim();
+            restaurantName = restaurantName.replace(/[\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|[\u2011-\u26FF]|\uD83E[\uDD00-\uDFFF]/g, '').trim();
+            
+            let searchKeyword = restaurantName;
+            if (!searchKeyword.includes('광주') && !searchKeyword.includes('수완')) {
+                searchKeyword = '광주 장덕동 ' + searchKeyword;
+            }
+
+            const mapBtn = document.getElementById('wc-map-btn');
+            mapBtn.href = `https://map.naver.com/v5/search/${encodeURIComponent(searchKeyword)}`;
+
+            playSound('success');
+            triggerConfetti();
+
+            // simulated live activity
+            updateLiveActivity(`👑 장덕동 월드컵에서 대망의 우승자로 [${restaurantName}]이 즉위했습니다! 오늘 점심 강추!`);
+        }
+
+        // ==========================================
+        // 🔮 CREATIVE UPGRADE C: LIVE ACTIVITY FEED SIMULATOR
+        // ==========================================
+        const liveLogs = [
+            "📢 실시간 항해 일지: SSAFY 16기 광주 1반 밥 친구 탐색을 환영합니다!",
+            "⛵ 누군가 대기판에서 @gildong.hong 동료의 WANTED 수배서를 훑어보았습니다.",
+            "👒 @루피형 밥비티아이 분석 완료! 고기 수급 퀘스트가 활성화되었습니다.",
+            "🍺 조로형 인재가 대기판에서 시원한 반주 파티원을 애타게 탐색 중입니다.",
+            "🗺️ 밀가손칼국수 만두전골 맵지 않은 안심 코스 지도가 공유되었습니다.",
+            "⚔️ 수완초밥 VS 요쿠야마치! 맛집 월드컵 매치가 격렬하게 격돌 중입니다.",
+            "🍢 누군가 동네 분식집 상추튀김의 바삭한 매력에 현상금 ฿15,000,000를 보탰습니다!"
+        ];
+
+        let logIdx = 0;
+        function updateLiveActivity(customText = null) {
+            const ticker = document.getElementById('activity-ticker');
+            ticker.style.transform = "translateY(-20px)";
+            ticker.style.opacity = "0";
+            
+            setTimeout(() => {
+                if (customText) {
+                    ticker.innerText = customText;
+                } else {
+                    logIdx = (logIdx + 1) % liveLogs.length;
+                    ticker.innerText = liveLogs[logIdx];
+                }
+                ticker.style.transform = "translateY(0)";
+                ticker.style.opacity = "1";
+            }, 300);
+        }
+
+        // Automatic log loop
+        setInterval(() => {
+            updateLiveActivity();
+        }, 5000);
     </script>
-
-    <!-- Comic Footer -->
-    <footer class="bg-brandDark text-[#FFFDF6] border-t-4 border-brandDark pt-16 pb-8 px-4 sm:px-8">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-            <div class="text-center md:text-left">
-                <span class="inline-block bg-brandOrange text-white text-xl font-heading comic-border px-3 py-1 comic-shadow-sm rotate-[-1deg] mb-3 whitespace-nowrap">
-                    오늘 한 끼도 성공적 🍖
-                </span>
-                <p class="text-gray-400 font-medium text-sm mt-2 max-w-sm">
-                    SSAFY 16기 광주 1반의 배려 넘치고 활기찬 식사 문화 발전을 위해 디자인 및 배포된 유쾌한 메이트 전용 포트폴리오 사이트입니다.
-                </p>
-            </div>
-
-            <!-- Funny disclaimer to fit B-type style -->
-            <div class="bg-gray-800 p-4 rounded-xl comic-border max-w-sm">
-                <p class="text-xs font-bold text-brandYellow flex items-center gap-2 mb-1 whitespace-nowrap">
-                    <i class="fa-solid fa-hand-holding-heart"></i> 맵찔이 동료 긴급 대피 수칙
-                </p>
-                <p class="text-gray-300 text-xs leading-relaxed">
-                    본 동료는 매운 엽기떡볶이나 불닭볶음면 등의 지옥 불맛 음식을 같이 먹어줄 수 없는 치명적인 보호 유전자를 지니고 있습니다. 만약 매운 메뉴 제안 시 즉시 눈물 콧물이 소환되오니 양해 바랍니다!
-                </p>
-            </div>
-        </div>
-
-        <div class="max-w-6xl mx-auto border-t border-gray-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-4">
-            <p>© 2026 SSAFY Gwangju Class 1. All Rights Reserved. 너 내 밥 동료가 돼라!</p>
-            <div class="flex space-x-4">
-                <span class="hover:text-brandYellow transition-colors whitespace-nowrap">🍖 SSAFY 16기 파이팅</span>
-                <span class="hover:text-brandYellow transition-colors whitespace-nowrap">💡 파이썬 관통 기원</span>
-            </div>
-        </div>
-    </footer>
-
 </body>
 </html>
